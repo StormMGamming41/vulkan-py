@@ -1,5 +1,5 @@
 # resolve.py
-from model import Registry, C_Type, Enums_Group
+from scripts.model import Registry, C_Type, Enums_Group
 
 PRIMITIVE_MAP = {
     "void": None,          # special-cased — only valid behind a pointer
@@ -141,7 +141,7 @@ def topological_sort_structs(registry: Registry) -> list[str]:
         in_progress.add(name)
 
         struct = registry.structs_unions[name]
-        for dep in struct_dependencies(struct, registry):
+        for dep in sorted(struct_dependencies(struct, registry)):   # sets have no stable order
             visit(dep)
 
         in_progress.discard(name)

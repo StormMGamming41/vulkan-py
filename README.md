@@ -24,6 +24,8 @@ pip install vulkan_py
 - Loader, instance, and device command dispatch, following Vulkan's own function-loading model
 - Common ergonomics handled for you (e.g. non-dispatchable handles, auto-filled `sType`)
 - Generated directly from `vk.xml`, so version/extension coverage tracks the spec rather than a maintainer's free time
+- Vulkan Video: the codec headers from `video.xml` (`StdVideo*` structs, enums and constants for H.264, H.265, VP9 and AV1)
+- Extension constants such as `VK_KHR_SWAPCHAIN_EXTENSION_NAME` (as `bytes`, ready for `ppEnabledExtensionNames`)
 
 ## A taste of it
 
@@ -36,7 +38,7 @@ app_info = VkApplicationInfo(
     applicationVersion=1,
     pEngineName=b"No Engine",
     engineVersion=1,
-    apiVersion=(1 << 22) | (3 << 22),  # Vulkan 1.3
+    apiVersion=(1 << 22) | (3 << 12),  # Vulkan 1.3 (variant 0, major 1, minor 3)
 )
 
 create_info = VkInstanceCreateInfo(pApplicationInfo=pointer(app_info))
@@ -55,6 +57,15 @@ Vulkan itself is huge and verbose, and a README isn't the place to walk you thro
 ## Status
 
 `vulkan_py` is **Production/Stable**. The generator and full API surface work end to end and it's actively used to build real renderers — issues are still welcome, but it's no longer considered early/experimental.
+
+## Regenerating the bindings
+
+The bindings in `src/vulkan_py` are generated from `vulkan/vk.xml` and `vulkan/video.xml`. After updating those
+from the [Vulkan-Docs](https://github.com/KhronosGroup/Vulkan-Docs) registry, run from the repository root:
+
+```bash
+python -m scripts.generator
+```
 
 ## Contributing
 

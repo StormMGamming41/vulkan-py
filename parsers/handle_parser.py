@@ -1,5 +1,5 @@
 
-from model import Handle, Registry
+from scripts.model import Handle, Registry
 from .base import Base_Parser
 
 class Handle_Parser(Base_Parser):

@@ -1,5 +1,5 @@
 
-from model import Registry
+from scripts.model import Registry
 
 def emit_handles(registry: Registry) -> str:
     lines = ["from ctypes import *", ""]

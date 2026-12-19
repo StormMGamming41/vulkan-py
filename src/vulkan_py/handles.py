@@ -144,6 +144,9 @@ class VkDataGraphPipelineSessionARM(c_uint64):
 class VkShaderInstrumentationARM(c_uint64):
     pass
 
+class VkGpaSessionAMD(c_uint64):
+    pass
+
 class VkDisplayKHR(c_uint64):
     pass
 

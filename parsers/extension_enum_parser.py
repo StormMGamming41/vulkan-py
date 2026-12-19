@@ -1,5 +1,6 @@
-from model import Registry, Enum_Value, C_Type
-from .base import Base_Parser
+import re
+from scripts.model import Registry, Enum_Value, C_Type, Enums_Group
+from parsers.base import Base_Parser
 
 BASE_VALUE = 1_000_000_000
 RANGE_SIZE = 1_000
@@ -39,7 +40,6 @@ def _add_enum_extension(enum_el, registry: Registry, number: int):
         )
     )
 
-
 class Extension_Enum_Parser(Base_Parser):
 
     selection = "extensions"
@@ -54,6 +54,40 @@ class Extension_Enum_Parser(Base_Parser):
 
             for require in extension.findall("require"):
                 for enum_el in require.findall("enum"):
+
+                    # Plain constants of an extension, e.g. from vk.xml
+                    #   VK_KHR_SWAPCHAIN_SPEC_VERSION = 70, VK_KHR_SWAPCHAIN_EXTENSION_NAME = "VK_KHR_swapchain"
+                    # and from video.xml
+                    #   STD_VIDEO_H264_CPB_CNT_LIST_SIZE = 32,
+                    #   VK_STD_VULKAN_VIDEO_CODEC_H264_DECODE_SPEC_VERSION = VK_STD_..._API_VERSION_1_0_0
+                    if (
+                        enum_el.get("value") is not None
+                        and enum_el.get("extends") is None
+                        and enum_el.get("offset") is None
+                    ):
+                        group = registry.enums_groups.setdefault(
+                            "Extension Constants",
+                            Enums_Group(
+                                name="Extension Constants",
+                                type=None,
+                                comment="Extension constants: spec versions, extension names",
+                            ),
+                        )
+
+                        group.values.append(
+                            Enum_Value(
+                                name=enum_el.get("name"),
+                                value=enum_el.get("value"),
+                                bitpos=None,
+                                type=C_Type(enum_el.get("type"))
+                                if enum_el.get("type")
+                                else None,
+                                alias=None,
+                                comment=None,
+                            )
+                        )
+                        continue
+
                     _add_enum_extension(enum_el, registry, number)
 
 

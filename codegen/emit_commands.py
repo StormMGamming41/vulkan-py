@@ -1,6 +1,6 @@
 
-from model import Registry
-from resolve import resolve_c_type
+from scripts.model import Registry
+from scripts.resolve import resolve_c_type
 
 def build_command_meta(registry: Registry) -> dict:
     meta = {}

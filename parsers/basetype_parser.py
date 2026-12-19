@@ -1,5 +1,5 @@
 
-from model import Base_Type, Registry
+from scripts.model import Base_Type, Registry
 from parsers.c_type_parser import C_Type_Parser
 from .base import Base_Parser
 

@@ -1,5 +1,5 @@
-from model import Registry
-from resolve import resolve_c_type
+from scripts.model import Registry
+from scripts.resolve import resolve_c_type
 
 def emit_bitmasks(registry: Registry) -> str:
     lines = ["from ctypes import *", ""]

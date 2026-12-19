@@ -1,5 +1,5 @@
 # parsers/functionpointer_parser.py
-from model import Registry, Function_Pointer
+from scripts.model import Registry, Function_Pointer
 from .common import parse_member
 from .base import Base_Parser
 

@@ -1,6 +1,6 @@
 from enum import IntEnum
-from model import Registry
-from resolve import resolve_group_values
+from scripts.model import Registry
+from scripts.resolve import resolve_group_values
 
 def emit_constants_body(registry: Registry) -> str:
     group = registry.enums_groups.get("API Constants")
@@ -35,6 +35,15 @@ def emit_enums(registry: Registry) -> str:
 
     for group in registry.enums_groups.values():
         if group.type == "constants" or group.name == "API Constants":
+            continue
+        if group.type is None:
+            # plain constants; extension names as bytes, ready for ppEnabledExtensionNames (c_char_p)
+            for value in group.values:
+                text = value.value
+                if text.startswith('"'):
+                    text = "b" + text
+                lines.append(f"{value.name} = {text}")
+            lines.append("")
             continue
 
         values = resolve_group_values(group)

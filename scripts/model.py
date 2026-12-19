@@ -61,6 +61,7 @@ class Member:
     name: str
     type: C_Type
     array_len: list[str] | None = None   # was: str | None
+    bit_width: int | None = None
     len: str | None = None
     optional: bool = False
     comment: str | None = None
