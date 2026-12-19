@@ -1,12 +1,12 @@
-from model import Registry, Member
-from resolve import resolve_c_type
+from scripts.model import Registry, Member
+from scripts.resolve import resolve_c_type
 
 def emit_member_field(member: Member, registry: Registry) -> str:
     base = resolve_c_type(member.type, registry)
     if member.array_len:
         for dim in reversed(member.array_len):
             base = f"({base} * {dim})"
-    return f'    ("{member.name}", {base}),'
+    return f'    ("{member.name}", {base}),' if member.bit_width is None else f'    ("{member.name}", {base}, {member.bit_width}),'
 
 def emit_structs_and_funcpointers(registry: Registry, order: list[str]) -> str:
     lines = ["from ctypes import *", "from .enums import *", "from .handles import *", ""]

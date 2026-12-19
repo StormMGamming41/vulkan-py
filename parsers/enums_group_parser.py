@@ -1,5 +1,5 @@
-from model import Registry, Enums_Group, Enum_Value, C_Type
-from .base import Base_Parser
+from scripts.model import Registry, Enums_Group, Enum_Value, C_Type
+from parsers.base import Base_Parser
 
 class Enums_Group_Parser(Base_Parser):
 

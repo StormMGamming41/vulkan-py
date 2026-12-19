@@ -22,9 +22,9 @@ class VkClearRect(Structure):
     pass
 class VkComponentMapping(Structure):
     pass
-class VkPhysicalDeviceLimits(Structure):
-    pass
 class VkPhysicalDeviceSparseProperties(Structure):
+    pass
+class VkPhysicalDeviceLimits(Structure):
     pass
 class VkPhysicalDeviceProperties(Structure):
     pass
@@ -56,9 +56,9 @@ class VkInstanceCreateInfo(Structure):
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO
 class VkQueueFamilyProperties(Structure):
     pass
-class VkMemoryType(Structure):
-    pass
 class VkMemoryHeap(Structure):
+    pass
+class VkMemoryType(Structure):
     pass
 class VkPhysicalDeviceMemoryProperties(Structure):
     pass
@@ -7411,6 +7411,198 @@ class VkPhysicalDeviceInfoPropertiesINTEL(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL
+class StdVideoH264SpsVuiFlags(Structure):
+    pass
+class StdVideoH264HrdParameters(Structure):
+    pass
+class StdVideoH264SequenceParameterSetVui(Structure):
+    pass
+class StdVideoH264SpsFlags(Structure):
+    pass
+class StdVideoH264ScalingLists(Structure):
+    pass
+class StdVideoH264SequenceParameterSet(Structure):
+    pass
+class StdVideoH264PpsFlags(Structure):
+    pass
+class StdVideoH264PictureParameterSet(Structure):
+    pass
+class StdVideoDecodeH264PictureInfoFlags(Structure):
+    pass
+class StdVideoDecodeH264PictureInfo(Structure):
+    pass
+class StdVideoDecodeH264ReferenceInfoFlags(Structure):
+    pass
+class StdVideoDecodeH264ReferenceInfo(Structure):
+    pass
+class StdVideoEncodeH264WeightTableFlags(Structure):
+    pass
+class StdVideoEncodeH264WeightTable(Structure):
+    pass
+class StdVideoEncodeH264SliceHeaderFlags(Structure):
+    pass
+class StdVideoEncodeH264PictureInfoFlags(Structure):
+    pass
+class StdVideoEncodeH264ReferenceInfoFlags(Structure):
+    pass
+class StdVideoEncodeH264ReferenceListsInfoFlags(Structure):
+    pass
+class StdVideoEncodeH264RefListModEntry(Structure):
+    pass
+class StdVideoEncodeH264RefPicMarkingEntry(Structure):
+    pass
+class StdVideoEncodeH264ReferenceListsInfo(Structure):
+    pass
+class StdVideoEncodeH264PictureInfo(Structure):
+    pass
+class StdVideoEncodeH264ReferenceInfo(Structure):
+    pass
+class StdVideoEncodeH264SliceHeader(Structure):
+    pass
+class StdVideoH265ProfileTierLevelFlags(Structure):
+    pass
+class StdVideoH265ProfileTierLevel(Structure):
+    pass
+class StdVideoH265DecPicBufMgr(Structure):
+    pass
+class StdVideoH265SubLayerHrdParameters(Structure):
+    pass
+class StdVideoH265HrdFlags(Structure):
+    pass
+class StdVideoH265HrdParameters(Structure):
+    pass
+class StdVideoH265VpsFlags(Structure):
+    pass
+class StdVideoH265VideoParameterSet(Structure):
+    pass
+class StdVideoH265ScalingLists(Structure):
+    pass
+class StdVideoH265ShortTermRefPicSetFlags(Structure):
+    pass
+class StdVideoH265ShortTermRefPicSet(Structure):
+    pass
+class StdVideoH265LongTermRefPicsSps(Structure):
+    pass
+class StdVideoH265SpsVuiFlags(Structure):
+    pass
+class StdVideoH265SequenceParameterSetVui(Structure):
+    pass
+class StdVideoH265PredictorPaletteEntries(Structure):
+    pass
+class StdVideoH265SpsFlags(Structure):
+    pass
+class StdVideoH265SequenceParameterSet(Structure):
+    pass
+class StdVideoH265PpsFlags(Structure):
+    pass
+class StdVideoH265PictureParameterSet(Structure):
+    pass
+class StdVideoDecodeH265PictureInfoFlags(Structure):
+    pass
+class StdVideoDecodeH265PictureInfo(Structure):
+    pass
+class StdVideoDecodeH265ReferenceInfoFlags(Structure):
+    pass
+class StdVideoDecodeH265ReferenceInfo(Structure):
+    pass
+class StdVideoEncodeH265WeightTableFlags(Structure):
+    pass
+class StdVideoEncodeH265WeightTable(Structure):
+    pass
+class StdVideoEncodeH265LongTermRefPics(Structure):
+    pass
+class StdVideoEncodeH265SliceSegmentHeaderFlags(Structure):
+    pass
+class StdVideoEncodeH265SliceSegmentHeader(Structure):
+    pass
+class StdVideoEncodeH265ReferenceListsInfoFlags(Structure):
+    pass
+class StdVideoEncodeH265ReferenceListsInfo(Structure):
+    pass
+class StdVideoEncodeH265PictureInfoFlags(Structure):
+    pass
+class StdVideoEncodeH265PictureInfo(Structure):
+    pass
+class StdVideoEncodeH265ReferenceInfoFlags(Structure):
+    pass
+class StdVideoEncodeH265ReferenceInfo(Structure):
+    pass
+class StdVideoVP9ColorConfigFlags(Structure):
+    pass
+class StdVideoVP9ColorConfig(Structure):
+    pass
+class StdVideoVP9LoopFilterFlags(Structure):
+    pass
+class StdVideoVP9LoopFilter(Structure):
+    pass
+class StdVideoVP9SegmentationFlags(Structure):
+    pass
+class StdVideoVP9Segmentation(Structure):
+    pass
+class StdVideoDecodeVP9PictureInfoFlags(Structure):
+    pass
+class StdVideoDecodeVP9PictureInfo(Structure):
+    pass
+class StdVideoAV1ColorConfigFlags(Structure):
+    pass
+class StdVideoAV1ColorConfig(Structure):
+    pass
+class StdVideoAV1TimingInfoFlags(Structure):
+    pass
+class StdVideoAV1TimingInfo(Structure):
+    pass
+class StdVideoAV1SequenceHeaderFlags(Structure):
+    pass
+class StdVideoAV1SequenceHeader(Structure):
+    pass
+class StdVideoAV1LoopFilterFlags(Structure):
+    pass
+class StdVideoAV1LoopFilter(Structure):
+    pass
+class StdVideoAV1QuantizationFlags(Structure):
+    pass
+class StdVideoAV1Quantization(Structure):
+    pass
+class StdVideoAV1Segmentation(Structure):
+    pass
+class StdVideoAV1TileInfoFlags(Structure):
+    pass
+class StdVideoAV1TileInfo(Structure):
+    pass
+class StdVideoAV1CDEF(Structure):
+    pass
+class StdVideoAV1LoopRestoration(Structure):
+    pass
+class StdVideoAV1GlobalMotion(Structure):
+    pass
+class StdVideoAV1FilmGrainFlags(Structure):
+    pass
+class StdVideoAV1FilmGrain(Structure):
+    pass
+class StdVideoDecodeAV1PictureInfoFlags(Structure):
+    pass
+class StdVideoDecodeAV1PictureInfo(Structure):
+    pass
+class StdVideoDecodeAV1ReferenceInfoFlags(Structure):
+    pass
+class StdVideoDecodeAV1ReferenceInfo(Structure):
+    pass
+class StdVideoEncodeAV1ExtensionHeader(Structure):
+    pass
+class StdVideoEncodeAV1DecoderModelInfo(Structure):
+    pass
+class StdVideoEncodeAV1OperatingPointInfoFlags(Structure):
+    pass
+class StdVideoEncodeAV1OperatingPointInfo(Structure):
+    pass
+class StdVideoEncodeAV1PictureInfoFlags(Structure):
+    pass
+class StdVideoEncodeAV1PictureInfo(Structure):
+    pass
+class StdVideoEncodeAV1ReferenceInfoFlags(Structure):
+    pass
+class StdVideoEncodeAV1ReferenceInfo(Structure):
+    pass
 
 PFN_vkInternalAllocationNotification = CFUNCTYPE(None, c_void_p, c_size_t, c_int32, c_int32)
 PFN_vkInternalFreeNotification = CFUNCTYPE(None, c_void_p, c_size_t, c_int32, c_int32)
@@ -7481,6 +7673,14 @@ VkComponentMapping._fields_ = [
     ("g", c_int32),
     ("b", c_int32),
     ("a", c_int32),
+]
+
+VkPhysicalDeviceSparseProperties._fields_ = [
+    ("residencyStandard2DBlockShape", c_uint32),
+    ("residencyStandard2DMultisampleBlockShape", c_uint32),
+    ("residencyStandard3DBlockShape", c_uint32),
+    ("residencyAlignedMipSize", c_uint32),
+    ("residencyNonResidentStrict", c_uint32),
 ]
 
 VkPhysicalDeviceLimits._fields_ = [
@@ -7592,14 +7792,6 @@ VkPhysicalDeviceLimits._fields_ = [
     ("nonCoherentAtomSize", c_uint64),
 ]
 
-VkPhysicalDeviceSparseProperties._fields_ = [
-    ("residencyStandard2DBlockShape", c_uint32),
-    ("residencyStandard2DMultisampleBlockShape", c_uint32),
-    ("residencyStandard3DBlockShape", c_uint32),
-    ("residencyAlignedMipSize", c_uint32),
-    ("residencyNonResidentStrict", c_uint32),
-]
-
 VkPhysicalDeviceProperties._fields_ = [
     ("apiVersion", c_uint32),
     ("driverVersion", c_uint32),
@@ -7683,14 +7875,14 @@ VkQueueFamilyProperties._fields_ = [
     ("minImageTransferGranularity", VkExtent3D),
 ]
 
-VkMemoryType._fields_ = [
-    ("propertyFlags", c_uint32),
-    ("heapIndex", c_uint32),
-]
-
 VkMemoryHeap._fields_ = [
     ("size", c_uint64),
     ("flags", c_uint32),
+]
+
+VkMemoryType._fields_ = [
+    ("propertyFlags", c_uint32),
+    ("heapIndex", c_uint32),
 ]
 
 VkPhysicalDeviceMemoryProperties._fields_ = [
@@ -9199,9 +9391,9 @@ VkRayTracingPipelineClusterAccelerationStructureCreateInfoNV._fields_ = [
 ]
 
 VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV._fields_ = [
-    ("geometryIndex", c_uint32),
-    ("reserved", c_uint32),
-    ("geometryFlags", c_uint32),
+    ("geometryIndex", c_uint32, 24),
+    ("reserved", c_uint32, 5),
+    ("geometryFlags", c_uint32, 3),
 ]
 
 VkClusterAccelerationStructureMoveObjectsInfoNV._fields_ = [
@@ -9221,11 +9413,11 @@ VkClusterAccelerationStructureGetTemplateIndicesInfoNV._fields_ = [
 VkClusterAccelerationStructureBuildTriangleClusterInfoNV._fields_ = [
     ("clusterID", c_uint32),
     ("clusterFlags", c_uint32),
-    ("triangleCount", c_uint32),
-    ("vertexCount", c_uint32),
-    ("positionTruncateBitCount", c_uint32),
-    ("indexType", c_uint32),
-    ("opacityMicromapIndexType", c_uint32),
+    ("triangleCount", c_uint32, 9),
+    ("vertexCount", c_uint32, 9),
+    ("positionTruncateBitCount", c_uint32, 6),
+    ("indexType", c_uint32, 4),
+    ("opacityMicromapIndexType", c_uint32, 4),
     ("baseGeometryIndexAndGeometryFlags", VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV),
     ("indexBufferStride", c_uint16),
     ("vertexBufferStride", c_uint16),
@@ -9241,11 +9433,11 @@ VkClusterAccelerationStructureBuildTriangleClusterInfoNV._fields_ = [
 VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV._fields_ = [
     ("clusterID", c_uint32),
     ("clusterFlags", c_uint32),
-    ("triangleCount", c_uint32),
-    ("vertexCount", c_uint32),
-    ("positionTruncateBitCount", c_uint32),
-    ("indexType", c_uint32),
-    ("opacityMicromapIndexType", c_uint32),
+    ("triangleCount", c_uint32, 9),
+    ("vertexCount", c_uint32, 9),
+    ("positionTruncateBitCount", c_uint32, 6),
+    ("indexType", c_uint32, 4),
+    ("opacityMicromapIndexType", c_uint32, 4),
     ("baseGeometryIndexAndGeometryFlags", VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV),
     ("indexBufferStride", c_uint16),
     ("vertexBufferStride", c_uint16),
@@ -9261,8 +9453,8 @@ VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV._fields_ = [
 
 VkClusterAccelerationStructureInstantiateClusterInfoNV._fields_ = [
     ("clusterIdOffset", c_uint32),
-    ("geometryIndexOffset", c_uint32),
-    ("reserved", c_uint32),
+    ("geometryIndexOffset", c_uint32, 24),
+    ("reserved", c_uint32, 8),
     ("clusterTemplateAddress", c_uint64),
     ("vertexBuffer", VkStridedDeviceAddressNV),
 ]
@@ -13967,10 +14159,10 @@ VkTransformMatrixNV._fields_ = [
 
 VkAccelerationStructureInstanceKHR._fields_ = [
     ("transform", VkTransformMatrixKHR),
-    ("instanceCustomIndex", c_uint32),
-    ("mask", c_uint32),
-    ("instanceShaderBindingTableRecordOffset", c_uint32),
-    ("flags", c_uint32),
+    ("instanceCustomIndex", c_uint32, 24),
+    ("mask", c_uint32, 8),
+    ("instanceShaderBindingTableRecordOffset", c_uint32, 24),
+    ("flags", c_uint32, 8),
     ("accelerationStructureReference", c_uint64),
 ]
 
@@ -15508,13 +15700,27 @@ VkVideoInlineQueryInfoKHR._fields_ = [
     ("queryCount", c_uint32),
 ]
 
+VkVideoDecodeH264ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+    ("pictureLayout", c_int32),
+]
+
+VkVideoDecodeH264CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevelIdc", c_int32),
+    ("fieldOffsetGranularity", VkOffset2D),
+]
+
 VkVideoDecodeH264SessionParametersAddInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("stdSPSCount", c_uint32),
-    ("pStdSPSs", POINTER(c_void_p)),
+    ("pStdSPSs", POINTER(StdVideoH264SequenceParameterSet)),
     ("stdPPSCount", c_uint32),
-    ("pStdPPSs", POINTER(c_void_p)),
+    ("pStdPPSs", POINTER(StdVideoH264PictureParameterSet)),
 ]
 
 VkVideoDecodeH264SessionParametersCreateInfoKHR._fields_ = [
@@ -15528,14 +15734,14 @@ VkVideoDecodeH264SessionParametersCreateInfoKHR._fields_ = [
 VkVideoDecodeH264InlineSessionParametersInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdSPS", POINTER(c_void_p)),
-    ("pStdPPS", POINTER(c_void_p)),
+    ("pStdSPS", POINTER(StdVideoH264SequenceParameterSet)),
+    ("pStdPPS", POINTER(StdVideoH264PictureParameterSet)),
 ]
 
 VkVideoDecodeH264PictureInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoDecodeH264PictureInfo)),
     ("sliceCount", c_uint32),
     ("pSliceOffsets", POINTER(c_uint32)),
 ]
@@ -15543,18 +15749,30 @@ VkVideoDecodeH264PictureInfoKHR._fields_ = [
 VkVideoDecodeH264DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdReferenceInfo", POINTER(c_void_p)),
+    ("pStdReferenceInfo", POINTER(StdVideoDecodeH264ReferenceInfo)),
+]
+
+VkVideoDecodeH265ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+]
+
+VkVideoDecodeH265CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevelIdc", c_int32),
 ]
 
 VkVideoDecodeH265SessionParametersAddInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("stdVPSCount", c_uint32),
-    ("pStdVPSs", POINTER(c_void_p)),
+    ("pStdVPSs", POINTER(StdVideoH265VideoParameterSet)),
     ("stdSPSCount", c_uint32),
-    ("pStdSPSs", POINTER(c_void_p)),
+    ("pStdSPSs", POINTER(StdVideoH265SequenceParameterSet)),
     ("stdPPSCount", c_uint32),
-    ("pStdPPSs", POINTER(c_void_p)),
+    ("pStdPPSs", POINTER(StdVideoH265PictureParameterSet)),
 ]
 
 VkVideoDecodeH265SessionParametersCreateInfoKHR._fields_ = [
@@ -15569,15 +15787,15 @@ VkVideoDecodeH265SessionParametersCreateInfoKHR._fields_ = [
 VkVideoDecodeH265InlineSessionParametersInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdVPS", POINTER(c_void_p)),
-    ("pStdSPS", POINTER(c_void_p)),
-    ("pStdPPS", POINTER(c_void_p)),
+    ("pStdVPS", POINTER(StdVideoH265VideoParameterSet)),
+    ("pStdSPS", POINTER(StdVideoH265SequenceParameterSet)),
+    ("pStdPPS", POINTER(StdVideoH265PictureParameterSet)),
 ]
 
 VkVideoDecodeH265PictureInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoDecodeH265PictureInfo)),
     ("sliceSegmentCount", c_uint32),
     ("pSliceSegmentOffsets", POINTER(c_uint32)),
 ]
@@ -15585,7 +15803,7 @@ VkVideoDecodeH265PictureInfoKHR._fields_ = [
 VkVideoDecodeH265DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdReferenceInfo", POINTER(c_void_p)),
+    ("pStdReferenceInfo", POINTER(StdVideoDecodeH265ReferenceInfo)),
 ]
 
 VkPhysicalDeviceVideoDecodeVP9FeaturesKHR._fields_ = [
@@ -15594,32 +15812,57 @@ VkPhysicalDeviceVideoDecodeVP9FeaturesKHR._fields_ = [
     ("videoDecodeVP9", c_uint32),
 ]
 
+VkVideoDecodeVP9ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfile", c_int32),
+]
+
+VkVideoDecodeVP9CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevel", c_int32),
+]
+
 VkVideoDecodeVP9PictureInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoDecodeVP9PictureInfo)),
     ("referenceNameSlotIndices", (c_int32 * VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR)),
     ("uncompressedHeaderOffset", c_uint32),
     ("compressedHeaderOffset", c_uint32),
     ("tilesOffset", c_uint32),
 ]
 
+VkVideoDecodeAV1ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfile", c_int32),
+    ("filmGrainSupport", c_uint32),
+]
+
+VkVideoDecodeAV1CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevel", c_int32),
+]
+
 VkVideoDecodeAV1SessionParametersCreateInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdSequenceHeader", POINTER(c_void_p)),
+    ("pStdSequenceHeader", POINTER(StdVideoAV1SequenceHeader)),
 ]
 
 VkVideoDecodeAV1InlineSessionParametersInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdSequenceHeader", POINTER(c_void_p)),
+    ("pStdSequenceHeader", POINTER(StdVideoAV1SequenceHeader)),
 ]
 
 VkVideoDecodeAV1PictureInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoDecodeAV1PictureInfo)),
     ("referenceNameSlotIndices", (c_int32 * VK_MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)),
     ("frameHeaderOffset", c_uint32),
     ("tileCount", c_uint32),
@@ -15630,7 +15873,7 @@ VkVideoDecodeAV1PictureInfoKHR._fields_ = [
 VkVideoDecodeAV1DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdReferenceInfo", POINTER(c_void_p)),
+    ("pStdReferenceInfo", POINTER(StdVideoDecodeAV1ReferenceInfo)),
 ]
 
 VkVideoSessionCreateInfoKHR._fields_ = [
@@ -15814,6 +16057,24 @@ VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR._fields_ = [
     ("perPartitionEncodeFeedbackFlags", c_uint32),
 ]
 
+VkVideoEncodeH264CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxLevelIdc", c_int32),
+    ("maxSliceCount", c_uint32),
+    ("maxPPictureL0ReferenceCount", c_uint32),
+    ("maxBPictureL0ReferenceCount", c_uint32),
+    ("maxL1ReferenceCount", c_uint32),
+    ("maxTemporalLayerCount", c_uint32),
+    ("expectDyadicTemporalLayerPattern", c_uint32),
+    ("minQp", c_int32),
+    ("maxQp", c_int32),
+    ("prefersGopRemainingFrames", c_uint32),
+    ("requiresGopRemainingFrames", c_uint32),
+    ("stdSyntaxFlags", c_uint32),
+]
+
 VkVideoEncodeH264QpKHR._fields_ = [
     ("qpI", c_int32),
     ("qpP", c_int32),
@@ -15834,13 +16095,20 @@ VkVideoEncodeH264QualityLevelPropertiesKHR._fields_ = [
     ("preferredStdEntropyCodingModeFlag", c_uint32),
 ]
 
+VkVideoEncodeH264SessionCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("useMaxLevelIdc", c_uint32),
+    ("maxLevelIdc", c_int32),
+]
+
 VkVideoEncodeH264SessionParametersAddInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("stdSPSCount", c_uint32),
-    ("pStdSPSs", POINTER(c_void_p)),
+    ("pStdSPSs", POINTER(StdVideoH264SequenceParameterSet)),
     ("stdPPSCount", c_uint32),
-    ("pStdPPSs", POINTER(c_void_p)),
+    ("pStdPPSs", POINTER(StdVideoH264PictureParameterSet)),
 ]
 
 VkVideoEncodeH264SessionParametersCreateInfoKHR._fields_ = [
@@ -15870,7 +16138,7 @@ VkVideoEncodeH264SessionParametersFeedbackInfoKHR._fields_ = [
 VkVideoEncodeH264DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdReferenceInfo", POINTER(c_void_p)),
+    ("pStdReferenceInfo", POINTER(StdVideoEncodeH264ReferenceInfo)),
 ]
 
 VkVideoEncodeH264PictureInfoKHR._fields_ = [
@@ -15878,15 +16146,21 @@ VkVideoEncodeH264PictureInfoKHR._fields_ = [
     ("pNext", c_void_p),
     ("naluSliceEntryCount", c_uint32),
     ("pNaluSliceEntries", POINTER(VkVideoEncodeH264NaluSliceInfoKHR)),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoEncodeH264PictureInfo)),
     ("generatePrefixNalu", c_uint32),
+]
+
+VkVideoEncodeH264ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
 ]
 
 VkVideoEncodeH264NaluSliceInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("constantQp", c_int32),
-    ("pStdSliceHeader", POINTER(c_void_p)),
+    ("pStdSliceHeader", POINTER(StdVideoEncodeH264SliceHeader)),
 ]
 
 VkVideoEncodeH264RateControlInfoKHR._fields_ = [
@@ -15925,6 +16199,27 @@ VkVideoEncodeH264RateControlLayerInfoKHR._fields_ = [
     ("maxFrameSize", VkVideoEncodeH264FrameSizeKHR),
 ]
 
+VkVideoEncodeH265CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxLevelIdc", c_int32),
+    ("maxSliceSegmentCount", c_uint32),
+    ("maxTiles", VkExtent2D),
+    ("ctbSizes", c_uint32),
+    ("transformBlockSizes", c_uint32),
+    ("maxPPictureL0ReferenceCount", c_uint32),
+    ("maxBPictureL0ReferenceCount", c_uint32),
+    ("maxL1ReferenceCount", c_uint32),
+    ("maxSubLayerCount", c_uint32),
+    ("expectDyadicTemporalSubLayerPattern", c_uint32),
+    ("minQp", c_int32),
+    ("maxQp", c_int32),
+    ("prefersGopRemainingFrames", c_uint32),
+    ("requiresGopRemainingFrames", c_uint32),
+    ("stdSyntaxFlags", c_uint32),
+]
+
 VkVideoEncodeH265QpKHR._fields_ = [
     ("qpI", c_int32),
     ("qpP", c_int32),
@@ -15944,15 +16239,22 @@ VkVideoEncodeH265QualityLevelPropertiesKHR._fields_ = [
     ("preferredMaxL1ReferenceCount", c_uint32),
 ]
 
+VkVideoEncodeH265SessionCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("useMaxLevelIdc", c_uint32),
+    ("maxLevelIdc", c_int32),
+]
+
 VkVideoEncodeH265SessionParametersAddInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("stdVPSCount", c_uint32),
-    ("pStdVPSs", POINTER(c_void_p)),
+    ("pStdVPSs", POINTER(StdVideoH265VideoParameterSet)),
     ("stdSPSCount", c_uint32),
-    ("pStdSPSs", POINTER(c_void_p)),
+    ("pStdSPSs", POINTER(StdVideoH265SequenceParameterSet)),
     ("stdPPSCount", c_uint32),
-    ("pStdPPSs", POINTER(c_void_p)),
+    ("pStdPPSs", POINTER(StdVideoH265PictureParameterSet)),
 ]
 
 VkVideoEncodeH265SessionParametersCreateInfoKHR._fields_ = [
@@ -15988,14 +16290,14 @@ VkVideoEncodeH265PictureInfoKHR._fields_ = [
     ("pNext", c_void_p),
     ("naluSliceSegmentEntryCount", c_uint32),
     ("pNaluSliceSegmentEntries", POINTER(VkVideoEncodeH265NaluSliceSegmentInfoKHR)),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoEncodeH265PictureInfo)),
 ]
 
 VkVideoEncodeH265NaluSliceSegmentInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("constantQp", c_int32),
-    ("pStdSliceSegmentHeader", POINTER(c_void_p)),
+    ("pStdSliceSegmentHeader", POINTER(StdVideoEncodeH265SliceSegmentHeader)),
 ]
 
 VkVideoEncodeH265RateControlInfoKHR._fields_ = [
@@ -16034,10 +16336,45 @@ VkVideoEncodeH265RateControlLayerInfoKHR._fields_ = [
     ("maxFrameSize", VkVideoEncodeH265FrameSizeKHR),
 ]
 
+VkVideoEncodeH265ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+]
+
 VkVideoEncodeH265DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdReferenceInfo", POINTER(c_void_p)),
+    ("pStdReferenceInfo", POINTER(StdVideoEncodeH265ReferenceInfo)),
+]
+
+VkVideoEncodeAV1CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxLevel", c_int32),
+    ("codedPictureAlignment", VkExtent2D),
+    ("maxTiles", VkExtent2D),
+    ("minTileSize", VkExtent2D),
+    ("maxTileSize", VkExtent2D),
+    ("superblockSizes", c_uint32),
+    ("maxSingleReferenceCount", c_uint32),
+    ("singleReferenceNameMask", c_uint32),
+    ("maxUnidirectionalCompoundReferenceCount", c_uint32),
+    ("maxUnidirectionalCompoundGroup1ReferenceCount", c_uint32),
+    ("unidirectionalCompoundReferenceNameMask", c_uint32),
+    ("maxBidirectionalCompoundReferenceCount", c_uint32),
+    ("maxBidirectionalCompoundGroup1ReferenceCount", c_uint32),
+    ("maxBidirectionalCompoundGroup2ReferenceCount", c_uint32),
+    ("bidirectionalCompoundReferenceNameMask", c_uint32),
+    ("maxTemporalLayerCount", c_uint32),
+    ("maxSpatialLayerCount", c_uint32),
+    ("maxOperatingPoints", c_uint32),
+    ("minQIndex", c_uint32),
+    ("maxQIndex", c_uint32),
+    ("prefersGopRemainingFrames", c_uint32),
+    ("requiresGopRemainingFrames", c_uint32),
+    ("stdSyntaxFlags", c_uint32),
 ]
 
 VkVideoEncodeAV1QIndexKHR._fields_ = [
@@ -16072,19 +16409,26 @@ VkPhysicalDeviceVideoEncodeAV1FeaturesKHR._fields_ = [
     ("videoEncodeAV1", c_uint32),
 ]
 
+VkVideoEncodeAV1SessionCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("useMaxLevel", c_uint32),
+    ("maxLevel", c_int32),
+]
+
 VkVideoEncodeAV1SessionParametersCreateInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdSequenceHeader", POINTER(c_void_p)),
-    ("pStdDecoderModelInfo", POINTER(c_void_p)),
+    ("pStdSequenceHeader", POINTER(StdVideoAV1SequenceHeader)),
+    ("pStdDecoderModelInfo", POINTER(StdVideoEncodeAV1DecoderModelInfo)),
     ("stdOperatingPointCount", c_uint32),
-    ("pStdOperatingPoints", POINTER(c_void_p)),
+    ("pStdOperatingPoints", POINTER(StdVideoEncodeAV1OperatingPointInfo)),
 ]
 
 VkVideoEncodeAV1DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
-    ("pStdReferenceInfo", POINTER(c_void_p)),
+    ("pStdReferenceInfo", POINTER(StdVideoEncodeAV1ReferenceInfo)),
 ]
 
 VkVideoEncodeAV1PictureInfoKHR._fields_ = [
@@ -16093,10 +16437,16 @@ VkVideoEncodeAV1PictureInfoKHR._fields_ = [
     ("predictionMode", c_int32),
     ("rateControlGroup", c_int32),
     ("constantQIndex", c_uint32),
-    ("pStdPictureInfo", POINTER(c_void_p)),
+    ("pStdPictureInfo", POINTER(StdVideoEncodeAV1PictureInfo)),
     ("referenceNameSlotIndices", (c_int32 * VK_MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)),
     ("primaryReferenceCdfOnly", c_uint32),
     ("generateObuExtensionHeader", c_uint32),
+]
+
+VkVideoEncodeAV1ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfile", c_int32),
 ]
 
 VkVideoEncodeAV1RateControlInfoKHR._fields_ = [
@@ -16511,20 +16861,20 @@ VkSRTDataNV._fields_ = [
 VkAccelerationStructureSRTMotionInstanceNV._fields_ = [
     ("transformT0", VkSRTDataNV),
     ("transformT1", VkSRTDataNV),
-    ("instanceCustomIndex", c_uint32),
-    ("mask", c_uint32),
-    ("instanceShaderBindingTableRecordOffset", c_uint32),
-    ("flags", c_uint32),
+    ("instanceCustomIndex", c_uint32, 24),
+    ("mask", c_uint32, 8),
+    ("instanceShaderBindingTableRecordOffset", c_uint32, 24),
+    ("flags", c_uint32, 8),
     ("accelerationStructureReference", c_uint64),
 ]
 
 VkAccelerationStructureMatrixMotionInstanceNV._fields_ = [
     ("transformT0", VkTransformMatrixKHR),
     ("transformT1", VkTransformMatrixKHR),
-    ("instanceCustomIndex", c_uint32),
-    ("mask", c_uint32),
-    ("instanceShaderBindingTableRecordOffset", c_uint32),
-    ("flags", c_uint32),
+    ("instanceCustomIndex", c_uint32, 24),
+    ("mask", c_uint32, 8),
+    ("instanceShaderBindingTableRecordOffset", c_uint32, 24),
+    ("flags", c_uint32, 8),
     ("accelerationStructureReference", c_uint64),
 ]
 
@@ -20173,4 +20523,1192 @@ VkPhysicalDeviceInfoPropertiesINTEL._fields_ = [
     ("deviceIpVersionArch", c_uint32),
     ("deviceIpVersionRelease", c_uint32),
     ("deviceIpVersionRevision", c_uint32),
+]
+
+StdVideoH264SpsVuiFlags._fields_ = [
+    ("aspect_ratio_info_present_flag", c_uint32, 1),
+    ("overscan_info_present_flag", c_uint32, 1),
+    ("overscan_appropriate_flag", c_uint32, 1),
+    ("video_signal_type_present_flag", c_uint32, 1),
+    ("video_full_range_flag", c_uint32, 1),
+    ("color_description_present_flag", c_uint32, 1),
+    ("chroma_loc_info_present_flag", c_uint32, 1),
+    ("timing_info_present_flag", c_uint32, 1),
+    ("fixed_frame_rate_flag", c_uint32, 1),
+    ("bitstream_restriction_flag", c_uint32, 1),
+    ("nal_hrd_parameters_present_flag", c_uint32, 1),
+    ("vcl_hrd_parameters_present_flag", c_uint32, 1),
+]
+
+StdVideoH264HrdParameters._fields_ = [
+    ("cpb_cnt_minus1", c_uint8),
+    ("bit_rate_scale", c_uint8),
+    ("cpb_size_scale", c_uint8),
+    ("reserved1", c_uint8),
+    ("bit_rate_value_minus1", (c_uint32 * STD_VIDEO_H264_CPB_CNT_LIST_SIZE)),
+    ("cpb_size_value_minus1", (c_uint32 * STD_VIDEO_H264_CPB_CNT_LIST_SIZE)),
+    ("cbr_flag", (c_uint8 * STD_VIDEO_H264_CPB_CNT_LIST_SIZE)),
+    ("initial_cpb_removal_delay_length_minus1", c_uint32),
+    ("cpb_removal_delay_length_minus1", c_uint32),
+    ("dpb_output_delay_length_minus1", c_uint32),
+    ("time_offset_length", c_uint32),
+]
+
+StdVideoH264SequenceParameterSetVui._fields_ = [
+    ("flags", StdVideoH264SpsVuiFlags),
+    ("aspect_ratio_idc", c_int32),
+    ("sar_width", c_uint16),
+    ("sar_height", c_uint16),
+    ("video_format", c_uint8),
+    ("colour_primaries", c_uint8),
+    ("transfer_characteristics", c_uint8),
+    ("matrix_coefficients", c_uint8),
+    ("num_units_in_tick", c_uint32),
+    ("time_scale", c_uint32),
+    ("max_num_reorder_frames", c_uint8),
+    ("max_dec_frame_buffering", c_uint8),
+    ("chroma_sample_loc_type_top_field", c_uint8),
+    ("chroma_sample_loc_type_bottom_field", c_uint8),
+    ("reserved1", c_uint32),
+    ("pHrdParameters", POINTER(StdVideoH264HrdParameters)),
+]
+
+StdVideoH264SpsFlags._fields_ = [
+    ("constraint_set0_flag", c_uint32, 1),
+    ("constraint_set1_flag", c_uint32, 1),
+    ("constraint_set2_flag", c_uint32, 1),
+    ("constraint_set3_flag", c_uint32, 1),
+    ("constraint_set4_flag", c_uint32, 1),
+    ("constraint_set5_flag", c_uint32, 1),
+    ("direct_8x8_inference_flag", c_uint32, 1),
+    ("mb_adaptive_frame_field_flag", c_uint32, 1),
+    ("frame_mbs_only_flag", c_uint32, 1),
+    ("delta_pic_order_always_zero_flag", c_uint32, 1),
+    ("separate_colour_plane_flag", c_uint32, 1),
+    ("gaps_in_frame_num_value_allowed_flag", c_uint32, 1),
+    ("qpprime_y_zero_transform_bypass_flag", c_uint32, 1),
+    ("frame_cropping_flag", c_uint32, 1),
+    ("seq_scaling_matrix_present_flag", c_uint32, 1),
+    ("vui_parameters_present_flag", c_uint32, 1),
+]
+
+StdVideoH264ScalingLists._fields_ = [
+    ("scaling_list_present_mask", c_uint16),
+    ("use_default_scaling_matrix_mask", c_uint16),
+    ("ScalingList4x4", ((c_uint8 * STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS) * STD_VIDEO_H264_SCALING_LIST_4X4_NUM_LISTS)),
+    ("ScalingList8x8", ((c_uint8 * STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS) * STD_VIDEO_H264_SCALING_LIST_8X8_NUM_LISTS)),
+]
+
+StdVideoH264SequenceParameterSet._fields_ = [
+    ("flags", StdVideoH264SpsFlags),
+    ("profile_idc", c_int32),
+    ("level_idc", c_int32),
+    ("chroma_format_idc", c_int32),
+    ("seq_parameter_set_id", c_uint8),
+    ("bit_depth_luma_minus8", c_uint8),
+    ("bit_depth_chroma_minus8", c_uint8),
+    ("log2_max_frame_num_minus4", c_uint8),
+    ("pic_order_cnt_type", c_int32),
+    ("offset_for_non_ref_pic", c_int32),
+    ("offset_for_top_to_bottom_field", c_int32),
+    ("log2_max_pic_order_cnt_lsb_minus4", c_uint8),
+    ("num_ref_frames_in_pic_order_cnt_cycle", c_uint8),
+    ("max_num_ref_frames", c_uint8),
+    ("reserved1", c_uint8),
+    ("pic_width_in_mbs_minus1", c_uint32),
+    ("pic_height_in_map_units_minus1", c_uint32),
+    ("frame_crop_left_offset", c_uint32),
+    ("frame_crop_right_offset", c_uint32),
+    ("frame_crop_top_offset", c_uint32),
+    ("frame_crop_bottom_offset", c_uint32),
+    ("reserved2", c_uint32),
+    ("pOffsetForRefFrame", POINTER(c_int32)),
+    ("pScalingLists", POINTER(StdVideoH264ScalingLists)),
+    ("pSequenceParameterSetVui", POINTER(StdVideoH264SequenceParameterSetVui)),
+]
+
+StdVideoH264PpsFlags._fields_ = [
+    ("transform_8x8_mode_flag", c_uint32, 1),
+    ("redundant_pic_cnt_present_flag", c_uint32, 1),
+    ("constrained_intra_pred_flag", c_uint32, 1),
+    ("deblocking_filter_control_present_flag", c_uint32, 1),
+    ("weighted_pred_flag", c_uint32, 1),
+    ("bottom_field_pic_order_in_frame_present_flag", c_uint32, 1),
+    ("entropy_coding_mode_flag", c_uint32, 1),
+    ("pic_scaling_matrix_present_flag", c_uint32, 1),
+]
+
+StdVideoH264PictureParameterSet._fields_ = [
+    ("flags", StdVideoH264PpsFlags),
+    ("seq_parameter_set_id", c_uint8),
+    ("pic_parameter_set_id", c_uint8),
+    ("num_ref_idx_l0_default_active_minus1", c_uint8),
+    ("num_ref_idx_l1_default_active_minus1", c_uint8),
+    ("weighted_bipred_idc", c_int32),
+    ("pic_init_qp_minus26", c_int8),
+    ("pic_init_qs_minus26", c_int8),
+    ("chroma_qp_index_offset", c_int8),
+    ("second_chroma_qp_index_offset", c_int8),
+    ("pScalingLists", POINTER(StdVideoH264ScalingLists)),
+]
+
+StdVideoDecodeH264PictureInfoFlags._fields_ = [
+    ("field_pic_flag", c_uint32, 1),
+    ("is_intra", c_uint32, 1),
+    ("IdrPicFlag", c_uint32, 1),
+    ("bottom_field_flag", c_uint32, 1),
+    ("is_reference", c_uint32, 1),
+    ("complementary_field_pair", c_uint32, 1),
+]
+
+StdVideoDecodeH264PictureInfo._fields_ = [
+    ("flags", StdVideoDecodeH264PictureInfoFlags),
+    ("seq_parameter_set_id", c_uint8),
+    ("pic_parameter_set_id", c_uint8),
+    ("reserved1", c_uint8),
+    ("reserved2", c_uint8),
+    ("frame_num", c_uint16),
+    ("idr_pic_id", c_uint16),
+    ("PicOrderCnt", (c_int32 * STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE)),
+]
+
+StdVideoDecodeH264ReferenceInfoFlags._fields_ = [
+    ("top_field_flag", c_uint32, 1),
+    ("bottom_field_flag", c_uint32, 1),
+    ("used_for_long_term_reference", c_uint32, 1),
+    ("is_non_existing", c_uint32, 1),
+]
+
+StdVideoDecodeH264ReferenceInfo._fields_ = [
+    ("flags", StdVideoDecodeH264ReferenceInfoFlags),
+    ("FrameNum", c_uint16),
+    ("reserved", c_uint16),
+    ("PicOrderCnt", (c_int32 * STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE)),
+]
+
+StdVideoEncodeH264WeightTableFlags._fields_ = [
+    ("luma_weight_l0_flag", c_uint32),
+    ("chroma_weight_l0_flag", c_uint32),
+    ("luma_weight_l1_flag", c_uint32),
+    ("chroma_weight_l1_flag", c_uint32),
+]
+
+StdVideoEncodeH264WeightTable._fields_ = [
+    ("flags", StdVideoEncodeH264WeightTableFlags),
+    ("luma_log2_weight_denom", c_uint8),
+    ("chroma_log2_weight_denom", c_uint8),
+    ("luma_weight_l0", (c_int8 * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("luma_offset_l0", (c_int8 * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("chroma_weight_l0", ((c_int8 * STD_VIDEO_H264_MAX_CHROMA_PLANES) * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("chroma_offset_l0", ((c_int8 * STD_VIDEO_H264_MAX_CHROMA_PLANES) * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("luma_weight_l1", (c_int8 * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("luma_offset_l1", (c_int8 * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("chroma_weight_l1", ((c_int8 * STD_VIDEO_H264_MAX_CHROMA_PLANES) * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("chroma_offset_l1", ((c_int8 * STD_VIDEO_H264_MAX_CHROMA_PLANES) * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+]
+
+StdVideoEncodeH264SliceHeaderFlags._fields_ = [
+    ("direct_spatial_mv_pred_flag", c_uint32, 1),
+    ("num_ref_idx_active_override_flag", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoEncodeH264PictureInfoFlags._fields_ = [
+    ("IdrPicFlag", c_uint32, 1),
+    ("is_reference", c_uint32, 1),
+    ("no_output_of_prior_pics_flag", c_uint32, 1),
+    ("long_term_reference_flag", c_uint32, 1),
+    ("adaptive_ref_pic_marking_mode_flag", c_uint32, 1),
+    ("reserved", c_uint32, 27),
+]
+
+StdVideoEncodeH264ReferenceInfoFlags._fields_ = [
+    ("used_for_long_term_reference", c_uint32, 1),
+    ("reserved", c_uint32, 31),
+]
+
+StdVideoEncodeH264ReferenceListsInfoFlags._fields_ = [
+    ("ref_pic_list_modification_flag_l0", c_uint32, 1),
+    ("ref_pic_list_modification_flag_l1", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoEncodeH264RefListModEntry._fields_ = [
+    ("modification_of_pic_nums_idc", c_int32),
+    ("abs_diff_pic_num_minus1", c_uint16),
+    ("long_term_pic_num", c_uint16),
+]
+
+StdVideoEncodeH264RefPicMarkingEntry._fields_ = [
+    ("memory_management_control_operation", c_int32),
+    ("difference_of_pic_nums_minus1", c_uint16),
+    ("long_term_pic_num", c_uint16),
+    ("long_term_frame_idx", c_uint16),
+    ("max_long_term_frame_idx_plus1", c_uint16),
+]
+
+StdVideoEncodeH264ReferenceListsInfo._fields_ = [
+    ("flags", StdVideoEncodeH264ReferenceListsInfoFlags),
+    ("num_ref_idx_l0_active_minus1", c_uint8),
+    ("num_ref_idx_l1_active_minus1", c_uint8),
+    ("RefPicList0", (c_uint8 * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("RefPicList1", (c_uint8 * STD_VIDEO_H264_MAX_NUM_LIST_REF)),
+    ("refList0ModOpCount", c_uint8),
+    ("refList1ModOpCount", c_uint8),
+    ("refPicMarkingOpCount", c_uint8),
+    ("reserved1", (c_uint8 * 7)),
+    ("pRefList0ModOperations", POINTER(StdVideoEncodeH264RefListModEntry)),
+    ("pRefList1ModOperations", POINTER(StdVideoEncodeH264RefListModEntry)),
+    ("pRefPicMarkingOperations", POINTER(StdVideoEncodeH264RefPicMarkingEntry)),
+]
+
+StdVideoEncodeH264PictureInfo._fields_ = [
+    ("flags", StdVideoEncodeH264PictureInfoFlags),
+    ("seq_parameter_set_id", c_uint8),
+    ("pic_parameter_set_id", c_uint8),
+    ("idr_pic_id", c_uint16),
+    ("primary_pic_type", c_int32),
+    ("frame_num", c_uint32),
+    ("PicOrderCnt", c_int32),
+    ("temporal_id", c_uint8),
+    ("reserved1", (c_uint8 * 3)),
+    ("pRefLists", POINTER(StdVideoEncodeH264ReferenceListsInfo)),
+]
+
+StdVideoEncodeH264ReferenceInfo._fields_ = [
+    ("flags", StdVideoEncodeH264ReferenceInfoFlags),
+    ("primary_pic_type", c_int32),
+    ("FrameNum", c_uint32),
+    ("PicOrderCnt", c_int32),
+    ("long_term_pic_num", c_uint16),
+    ("long_term_frame_idx", c_uint16),
+    ("temporal_id", c_uint8),
+]
+
+StdVideoEncodeH264SliceHeader._fields_ = [
+    ("flags", StdVideoEncodeH264SliceHeaderFlags),
+    ("first_mb_in_slice", c_uint32),
+    ("slice_type", c_int32),
+    ("slice_alpha_c0_offset_div2", c_int8),
+    ("slice_beta_offset_div2", c_int8),
+    ("slice_qp_delta", c_int8),
+    ("reserved1", c_uint8),
+    ("cabac_init_idc", c_int32),
+    ("disable_deblocking_filter_idc", c_int32),
+    ("pWeightTable", POINTER(StdVideoEncodeH264WeightTable)),
+]
+
+StdVideoH265ProfileTierLevelFlags._fields_ = [
+    ("general_tier_flag", c_uint32, 1),
+    ("general_progressive_source_flag", c_uint32, 1),
+    ("general_interlaced_source_flag", c_uint32, 1),
+    ("general_non_packed_constraint_flag", c_uint32, 1),
+    ("general_frame_only_constraint_flag", c_uint32, 1),
+]
+
+StdVideoH265ProfileTierLevel._fields_ = [
+    ("flags", StdVideoH265ProfileTierLevelFlags),
+    ("general_profile_idc", c_int32),
+    ("general_level_idc", c_int32),
+]
+
+StdVideoH265DecPicBufMgr._fields_ = [
+    ("max_latency_increase_plus1", (c_uint32 * STD_VIDEO_H265_SUBLAYERS_LIST_SIZE)),
+    ("max_dec_pic_buffering_minus1", (c_uint8 * STD_VIDEO_H265_SUBLAYERS_LIST_SIZE)),
+    ("max_num_reorder_pics", (c_uint8 * STD_VIDEO_H265_SUBLAYERS_LIST_SIZE)),
+]
+
+StdVideoH265SubLayerHrdParameters._fields_ = [
+    ("bit_rate_value_minus1", (c_uint32 * STD_VIDEO_H265_CPB_CNT_LIST_SIZE)),
+    ("cpb_size_value_minus1", (c_uint32 * STD_VIDEO_H265_CPB_CNT_LIST_SIZE)),
+    ("cpb_size_du_value_minus1", (c_uint32 * STD_VIDEO_H265_CPB_CNT_LIST_SIZE)),
+    ("bit_rate_du_value_minus1", (c_uint32 * STD_VIDEO_H265_CPB_CNT_LIST_SIZE)),
+    ("cbr_flag", c_uint32),
+]
+
+StdVideoH265HrdFlags._fields_ = [
+    ("nal_hrd_parameters_present_flag", c_uint32, 1),
+    ("vcl_hrd_parameters_present_flag", c_uint32, 1),
+    ("sub_pic_hrd_params_present_flag", c_uint32, 1),
+    ("sub_pic_cpb_params_in_pic_timing_sei_flag", c_uint32, 1),
+    ("fixed_pic_rate_general_flag", c_uint32, 8),
+    ("fixed_pic_rate_within_cvs_flag", c_uint32, 8),
+    ("low_delay_hrd_flag", c_uint32, 8),
+]
+
+StdVideoH265HrdParameters._fields_ = [
+    ("flags", StdVideoH265HrdFlags),
+    ("tick_divisor_minus2", c_uint8),
+    ("du_cpb_removal_delay_increment_length_minus1", c_uint8),
+    ("dpb_output_delay_du_length_minus1", c_uint8),
+    ("bit_rate_scale", c_uint8),
+    ("cpb_size_scale", c_uint8),
+    ("cpb_size_du_scale", c_uint8),
+    ("initial_cpb_removal_delay_length_minus1", c_uint8),
+    ("au_cpb_removal_delay_length_minus1", c_uint8),
+    ("dpb_output_delay_length_minus1", c_uint8),
+    ("cpb_cnt_minus1", (c_uint8 * STD_VIDEO_H265_SUBLAYERS_LIST_SIZE)),
+    ("elemental_duration_in_tc_minus1", (c_uint16 * STD_VIDEO_H265_SUBLAYERS_LIST_SIZE)),
+    ("reserved", (c_uint16 * 3)),
+    ("pSubLayerHrdParametersNal", POINTER(StdVideoH265SubLayerHrdParameters)),
+    ("pSubLayerHrdParametersVcl", POINTER(StdVideoH265SubLayerHrdParameters)),
+]
+
+StdVideoH265VpsFlags._fields_ = [
+    ("vps_temporal_id_nesting_flag", c_uint32, 1),
+    ("vps_sub_layer_ordering_info_present_flag", c_uint32, 1),
+    ("vps_timing_info_present_flag", c_uint32, 1),
+    ("vps_poc_proportional_to_timing_flag", c_uint32, 1),
+]
+
+StdVideoH265VideoParameterSet._fields_ = [
+    ("flags", StdVideoH265VpsFlags),
+    ("vps_video_parameter_set_id", c_uint8),
+    ("vps_max_sub_layers_minus1", c_uint8),
+    ("reserved1", c_uint8),
+    ("reserved2", c_uint8),
+    ("vps_num_units_in_tick", c_uint32),
+    ("vps_time_scale", c_uint32),
+    ("vps_num_ticks_poc_diff_one_minus1", c_uint32),
+    ("reserved3", c_uint32),
+    ("pDecPicBufMgr", POINTER(StdVideoH265DecPicBufMgr)),
+    ("pHrdParameters", POINTER(StdVideoH265HrdParameters)),
+    ("pProfileTierLevel", POINTER(StdVideoH265ProfileTierLevel)),
+]
+
+StdVideoH265ScalingLists._fields_ = [
+    ("ScalingList4x4", ((c_uint8 * STD_VIDEO_H265_SCALING_LIST_4X4_NUM_ELEMENTS) * STD_VIDEO_H265_SCALING_LIST_4X4_NUM_LISTS)),
+    ("ScalingList8x8", ((c_uint8 * STD_VIDEO_H265_SCALING_LIST_8X8_NUM_ELEMENTS) * STD_VIDEO_H265_SCALING_LIST_8X8_NUM_LISTS)),
+    ("ScalingList16x16", ((c_uint8 * STD_VIDEO_H265_SCALING_LIST_16X16_NUM_ELEMENTS) * STD_VIDEO_H265_SCALING_LIST_16X16_NUM_LISTS)),
+    ("ScalingList32x32", ((c_uint8 * STD_VIDEO_H265_SCALING_LIST_32X32_NUM_ELEMENTS) * STD_VIDEO_H265_SCALING_LIST_32X32_NUM_LISTS)),
+    ("ScalingListDCCoef16x16", (c_uint8 * STD_VIDEO_H265_SCALING_LIST_16X16_NUM_LISTS)),
+    ("ScalingListDCCoef32x32", (c_uint8 * STD_VIDEO_H265_SCALING_LIST_32X32_NUM_LISTS)),
+]
+
+StdVideoH265ShortTermRefPicSetFlags._fields_ = [
+    ("inter_ref_pic_set_prediction_flag", c_uint32, 1),
+    ("delta_rps_sign", c_uint32, 1),
+]
+
+StdVideoH265ShortTermRefPicSet._fields_ = [
+    ("flags", StdVideoH265ShortTermRefPicSetFlags),
+    ("delta_idx_minus1", c_uint32),
+    ("use_delta_flag", c_uint16),
+    ("abs_delta_rps_minus1", c_uint16),
+    ("used_by_curr_pic_flag", c_uint16),
+    ("used_by_curr_pic_s0_flag", c_uint16),
+    ("used_by_curr_pic_s1_flag", c_uint16),
+    ("reserved1", c_uint16),
+    ("reserved2", c_uint8),
+    ("reserved3", c_uint8),
+    ("num_negative_pics", c_uint8),
+    ("num_positive_pics", c_uint8),
+    ("delta_poc_s0_minus1", (c_uint16 * STD_VIDEO_H265_MAX_DPB_SIZE)),
+    ("delta_poc_s1_minus1", (c_uint16 * STD_VIDEO_H265_MAX_DPB_SIZE)),
+]
+
+StdVideoH265LongTermRefPicsSps._fields_ = [
+    ("used_by_curr_pic_lt_sps_flag", c_uint32),
+    ("lt_ref_pic_poc_lsb_sps", (c_uint32 * STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS)),
+]
+
+StdVideoH265SpsVuiFlags._fields_ = [
+    ("aspect_ratio_info_present_flag", c_uint32, 1),
+    ("overscan_info_present_flag", c_uint32, 1),
+    ("overscan_appropriate_flag", c_uint32, 1),
+    ("video_signal_type_present_flag", c_uint32, 1),
+    ("video_full_range_flag", c_uint32, 1),
+    ("colour_description_present_flag", c_uint32, 1),
+    ("chroma_loc_info_present_flag", c_uint32, 1),
+    ("neutral_chroma_indication_flag", c_uint32, 1),
+    ("field_seq_flag", c_uint32, 1),
+    ("frame_field_info_present_flag", c_uint32, 1),
+    ("default_display_window_flag", c_uint32, 1),
+    ("vui_timing_info_present_flag", c_uint32, 1),
+    ("vui_poc_proportional_to_timing_flag", c_uint32, 1),
+    ("vui_hrd_parameters_present_flag", c_uint32, 1),
+    ("bitstream_restriction_flag", c_uint32, 1),
+    ("tiles_fixed_structure_flag", c_uint32, 1),
+    ("motion_vectors_over_pic_boundaries_flag", c_uint32, 1),
+    ("restricted_ref_pic_lists_flag", c_uint32, 1),
+]
+
+StdVideoH265SequenceParameterSetVui._fields_ = [
+    ("flags", StdVideoH265SpsVuiFlags),
+    ("aspect_ratio_idc", c_int32),
+    ("sar_width", c_uint16),
+    ("sar_height", c_uint16),
+    ("video_format", c_uint8),
+    ("colour_primaries", c_uint8),
+    ("transfer_characteristics", c_uint8),
+    ("matrix_coeffs", c_uint8),
+    ("chroma_sample_loc_type_top_field", c_uint8),
+    ("chroma_sample_loc_type_bottom_field", c_uint8),
+    ("reserved1", c_uint8),
+    ("reserved2", c_uint8),
+    ("def_disp_win_left_offset", c_uint16),
+    ("def_disp_win_right_offset", c_uint16),
+    ("def_disp_win_top_offset", c_uint16),
+    ("def_disp_win_bottom_offset", c_uint16),
+    ("vui_num_units_in_tick", c_uint32),
+    ("vui_time_scale", c_uint32),
+    ("vui_num_ticks_poc_diff_one_minus1", c_uint32),
+    ("min_spatial_segmentation_idc", c_uint16),
+    ("reserved3", c_uint16),
+    ("max_bytes_per_pic_denom", c_uint8),
+    ("max_bits_per_min_cu_denom", c_uint8),
+    ("log2_max_mv_length_horizontal", c_uint8),
+    ("log2_max_mv_length_vertical", c_uint8),
+    ("pHrdParameters", POINTER(StdVideoH265HrdParameters)),
+]
+
+StdVideoH265PredictorPaletteEntries._fields_ = [
+    ("PredictorPaletteEntries", ((c_uint16 * STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE) * STD_VIDEO_H265_PREDICTOR_PALETTE_COMPONENTS_LIST_SIZE)),
+]
+
+StdVideoH265SpsFlags._fields_ = [
+    ("sps_temporal_id_nesting_flag", c_uint32, 1),
+    ("separate_colour_plane_flag", c_uint32, 1),
+    ("conformance_window_flag", c_uint32, 1),
+    ("sps_sub_layer_ordering_info_present_flag", c_uint32, 1),
+    ("scaling_list_enabled_flag", c_uint32, 1),
+    ("sps_scaling_list_data_present_flag", c_uint32, 1),
+    ("amp_enabled_flag", c_uint32, 1),
+    ("sample_adaptive_offset_enabled_flag", c_uint32, 1),
+    ("pcm_enabled_flag", c_uint32, 1),
+    ("pcm_loop_filter_disabled_flag", c_uint32, 1),
+    ("long_term_ref_pics_present_flag", c_uint32, 1),
+    ("sps_temporal_mvp_enabled_flag", c_uint32, 1),
+    ("strong_intra_smoothing_enabled_flag", c_uint32, 1),
+    ("vui_parameters_present_flag", c_uint32, 1),
+    ("sps_extension_present_flag", c_uint32, 1),
+    ("sps_range_extension_flag", c_uint32, 1),
+    ("transform_skip_rotation_enabled_flag", c_uint32, 1),
+    ("transform_skip_context_enabled_flag", c_uint32, 1),
+    ("implicit_rdpcm_enabled_flag", c_uint32, 1),
+    ("explicit_rdpcm_enabled_flag", c_uint32, 1),
+    ("extended_precision_processing_flag", c_uint32, 1),
+    ("intra_smoothing_disabled_flag", c_uint32, 1),
+    ("high_precision_offsets_enabled_flag", c_uint32, 1),
+    ("persistent_rice_adaptation_enabled_flag", c_uint32, 1),
+    ("cabac_bypass_alignment_enabled_flag", c_uint32, 1),
+    ("sps_scc_extension_flag", c_uint32, 1),
+    ("sps_curr_pic_ref_enabled_flag", c_uint32, 1),
+    ("palette_mode_enabled_flag", c_uint32, 1),
+    ("sps_palette_predictor_initializers_present_flag", c_uint32, 1),
+    ("intra_boundary_filtering_disabled_flag", c_uint32, 1),
+]
+
+StdVideoH265SequenceParameterSet._fields_ = [
+    ("flags", StdVideoH265SpsFlags),
+    ("chroma_format_idc", c_int32),
+    ("pic_width_in_luma_samples", c_uint32),
+    ("pic_height_in_luma_samples", c_uint32),
+    ("sps_video_parameter_set_id", c_uint8),
+    ("sps_max_sub_layers_minus1", c_uint8),
+    ("sps_seq_parameter_set_id", c_uint8),
+    ("bit_depth_luma_minus8", c_uint8),
+    ("bit_depth_chroma_minus8", c_uint8),
+    ("log2_max_pic_order_cnt_lsb_minus4", c_uint8),
+    ("log2_min_luma_coding_block_size_minus3", c_uint8),
+    ("log2_diff_max_min_luma_coding_block_size", c_uint8),
+    ("log2_min_luma_transform_block_size_minus2", c_uint8),
+    ("log2_diff_max_min_luma_transform_block_size", c_uint8),
+    ("max_transform_hierarchy_depth_inter", c_uint8),
+    ("max_transform_hierarchy_depth_intra", c_uint8),
+    ("num_short_term_ref_pic_sets", c_uint8),
+    ("num_long_term_ref_pics_sps", c_uint8),
+    ("pcm_sample_bit_depth_luma_minus1", c_uint8),
+    ("pcm_sample_bit_depth_chroma_minus1", c_uint8),
+    ("log2_min_pcm_luma_coding_block_size_minus3", c_uint8),
+    ("log2_diff_max_min_pcm_luma_coding_block_size", c_uint8),
+    ("reserved1", c_uint8),
+    ("reserved2", c_uint8),
+    ("palette_max_size", c_uint8),
+    ("delta_palette_max_predictor_size", c_uint8),
+    ("motion_vector_resolution_control_idc", c_uint8),
+    ("sps_num_palette_predictor_initializers_minus1", c_uint8),
+    ("conf_win_left_offset", c_uint32),
+    ("conf_win_right_offset", c_uint32),
+    ("conf_win_top_offset", c_uint32),
+    ("conf_win_bottom_offset", c_uint32),
+    ("pProfileTierLevel", POINTER(StdVideoH265ProfileTierLevel)),
+    ("pDecPicBufMgr", POINTER(StdVideoH265DecPicBufMgr)),
+    ("pScalingLists", POINTER(StdVideoH265ScalingLists)),
+    ("pShortTermRefPicSet", POINTER(StdVideoH265ShortTermRefPicSet)),
+    ("pLongTermRefPicsSps", POINTER(StdVideoH265LongTermRefPicsSps)),
+    ("pSequenceParameterSetVui", POINTER(StdVideoH265SequenceParameterSetVui)),
+    ("pPredictorPaletteEntries", POINTER(StdVideoH265PredictorPaletteEntries)),
+]
+
+StdVideoH265PpsFlags._fields_ = [
+    ("dependent_slice_segments_enabled_flag", c_uint32, 1),
+    ("output_flag_present_flag", c_uint32, 1),
+    ("sign_data_hiding_enabled_flag", c_uint32, 1),
+    ("cabac_init_present_flag", c_uint32, 1),
+    ("constrained_intra_pred_flag", c_uint32, 1),
+    ("transform_skip_enabled_flag", c_uint32, 1),
+    ("cu_qp_delta_enabled_flag", c_uint32, 1),
+    ("pps_slice_chroma_qp_offsets_present_flag", c_uint32, 1),
+    ("weighted_pred_flag", c_uint32, 1),
+    ("weighted_bipred_flag", c_uint32, 1),
+    ("transquant_bypass_enabled_flag", c_uint32, 1),
+    ("tiles_enabled_flag", c_uint32, 1),
+    ("entropy_coding_sync_enabled_flag", c_uint32, 1),
+    ("uniform_spacing_flag", c_uint32, 1),
+    ("loop_filter_across_tiles_enabled_flag", c_uint32, 1),
+    ("pps_loop_filter_across_slices_enabled_flag", c_uint32, 1),
+    ("deblocking_filter_control_present_flag", c_uint32, 1),
+    ("deblocking_filter_override_enabled_flag", c_uint32, 1),
+    ("pps_deblocking_filter_disabled_flag", c_uint32, 1),
+    ("pps_scaling_list_data_present_flag", c_uint32, 1),
+    ("lists_modification_present_flag", c_uint32, 1),
+    ("slice_segment_header_extension_present_flag", c_uint32, 1),
+    ("pps_extension_present_flag", c_uint32, 1),
+    ("cross_component_prediction_enabled_flag", c_uint32, 1),
+    ("chroma_qp_offset_list_enabled_flag", c_uint32, 1),
+    ("pps_curr_pic_ref_enabled_flag", c_uint32, 1),
+    ("residual_adaptive_colour_transform_enabled_flag", c_uint32, 1),
+    ("pps_slice_act_qp_offsets_present_flag", c_uint32, 1),
+    ("pps_palette_predictor_initializers_present_flag", c_uint32, 1),
+    ("monochrome_palette_flag", c_uint32, 1),
+    ("pps_range_extension_flag", c_uint32, 1),
+]
+
+StdVideoH265PictureParameterSet._fields_ = [
+    ("flags", StdVideoH265PpsFlags),
+    ("pps_pic_parameter_set_id", c_uint8),
+    ("pps_seq_parameter_set_id", c_uint8),
+    ("sps_video_parameter_set_id", c_uint8),
+    ("num_extra_slice_header_bits", c_uint8),
+    ("num_ref_idx_l0_default_active_minus1", c_uint8),
+    ("num_ref_idx_l1_default_active_minus1", c_uint8),
+    ("init_qp_minus26", c_int8),
+    ("diff_cu_qp_delta_depth", c_uint8),
+    ("pps_cb_qp_offset", c_int8),
+    ("pps_cr_qp_offset", c_int8),
+    ("pps_beta_offset_div2", c_int8),
+    ("pps_tc_offset_div2", c_int8),
+    ("log2_parallel_merge_level_minus2", c_uint8),
+    ("log2_max_transform_skip_block_size_minus2", c_uint8),
+    ("diff_cu_chroma_qp_offset_depth", c_uint8),
+    ("chroma_qp_offset_list_len_minus1", c_uint8),
+    ("cb_qp_offset_list", (c_int8 * STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE)),
+    ("cr_qp_offset_list", (c_int8 * STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE)),
+    ("log2_sao_offset_scale_luma", c_uint8),
+    ("log2_sao_offset_scale_chroma", c_uint8),
+    ("pps_act_y_qp_offset_plus5", c_int8),
+    ("pps_act_cb_qp_offset_plus5", c_int8),
+    ("pps_act_cr_qp_offset_plus3", c_int8),
+    ("pps_num_palette_predictor_initializers", c_uint8),
+    ("luma_bit_depth_entry_minus8", c_uint8),
+    ("chroma_bit_depth_entry_minus8", c_uint8),
+    ("num_tile_columns_minus1", c_uint8),
+    ("num_tile_rows_minus1", c_uint8),
+    ("reserved1", c_uint8),
+    ("reserved2", c_uint8),
+    ("column_width_minus1", (c_uint16 * STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE)),
+    ("row_height_minus1", (c_uint16 * STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE)),
+    ("reserved3", c_uint32),
+    ("pScalingLists", POINTER(StdVideoH265ScalingLists)),
+    ("pPredictorPaletteEntries", POINTER(StdVideoH265PredictorPaletteEntries)),
+]
+
+StdVideoDecodeH265PictureInfoFlags._fields_ = [
+    ("IrapPicFlag", c_uint32, 1),
+    ("IdrPicFlag", c_uint32, 1),
+    ("IsReference", c_uint32, 1),
+    ("short_term_ref_pic_set_sps_flag", c_uint32, 1),
+]
+
+StdVideoDecodeH265PictureInfo._fields_ = [
+    ("flags", StdVideoDecodeH265PictureInfoFlags),
+    ("sps_video_parameter_set_id", c_uint8),
+    ("pps_seq_parameter_set_id", c_uint8),
+    ("pps_pic_parameter_set_id", c_uint8),
+    ("NumDeltaPocsOfRefRpsIdx", c_uint8),
+    ("PicOrderCntVal", c_int32),
+    ("NumBitsForSTRefPicSetInSlice", c_uint16),
+    ("reserved", c_uint16),
+    ("RefPicSetStCurrBefore", (c_uint8 * STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE)),
+    ("RefPicSetStCurrAfter", (c_uint8 * STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE)),
+    ("RefPicSetLtCurr", (c_uint8 * STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE)),
+]
+
+StdVideoDecodeH265ReferenceInfoFlags._fields_ = [
+    ("used_for_long_term_reference", c_uint32, 1),
+    ("unused_for_reference", c_uint32, 1),
+]
+
+StdVideoDecodeH265ReferenceInfo._fields_ = [
+    ("flags", StdVideoDecodeH265ReferenceInfoFlags),
+    ("PicOrderCntVal", c_int32),
+]
+
+StdVideoEncodeH265WeightTableFlags._fields_ = [
+    ("luma_weight_l0_flag", c_uint16),
+    ("chroma_weight_l0_flag", c_uint16),
+    ("luma_weight_l1_flag", c_uint16),
+    ("chroma_weight_l1_flag", c_uint16),
+]
+
+StdVideoEncodeH265WeightTable._fields_ = [
+    ("flags", StdVideoEncodeH265WeightTableFlags),
+    ("luma_log2_weight_denom", c_uint8),
+    ("delta_chroma_log2_weight_denom", c_int8),
+    ("delta_luma_weight_l0", (c_int8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("luma_offset_l0", (c_int8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("delta_chroma_weight_l0", ((c_int8 * STD_VIDEO_H265_MAX_CHROMA_PLANES) * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("delta_chroma_offset_l0", ((c_int8 * STD_VIDEO_H265_MAX_CHROMA_PLANES) * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("delta_luma_weight_l1", (c_int8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("luma_offset_l1", (c_int8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("delta_chroma_weight_l1", ((c_int8 * STD_VIDEO_H265_MAX_CHROMA_PLANES) * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("delta_chroma_offset_l1", ((c_int8 * STD_VIDEO_H265_MAX_CHROMA_PLANES) * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+]
+
+StdVideoEncodeH265LongTermRefPics._fields_ = [
+    ("num_long_term_sps", c_uint8),
+    ("num_long_term_pics", c_uint8),
+    ("lt_idx_sps", (c_uint8 * STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS)),
+    ("poc_lsb_lt", (c_uint8 * STD_VIDEO_H265_MAX_LONG_TERM_PICS)),
+    ("used_by_curr_pic_lt_flag", c_uint16),
+    ("delta_poc_msb_present_flag", (c_uint8 * STD_VIDEO_H265_MAX_DELTA_POC)),
+    ("delta_poc_msb_cycle_lt", (c_uint8 * STD_VIDEO_H265_MAX_DELTA_POC)),
+]
+
+StdVideoEncodeH265SliceSegmentHeaderFlags._fields_ = [
+    ("first_slice_segment_in_pic_flag", c_uint32, 1),
+    ("dependent_slice_segment_flag", c_uint32, 1),
+    ("slice_sao_luma_flag", c_uint32, 1),
+    ("slice_sao_chroma_flag", c_uint32, 1),
+    ("num_ref_idx_active_override_flag", c_uint32, 1),
+    ("mvd_l1_zero_flag", c_uint32, 1),
+    ("cabac_init_flag", c_uint32, 1),
+    ("cu_chroma_qp_offset_enabled_flag", c_uint32, 1),
+    ("deblocking_filter_override_flag", c_uint32, 1),
+    ("slice_deblocking_filter_disabled_flag", c_uint32, 1),
+    ("collocated_from_l0_flag", c_uint32, 1),
+    ("slice_loop_filter_across_slices_enabled_flag", c_uint32, 1),
+    ("reserved", c_uint32, 20),
+]
+
+StdVideoEncodeH265SliceSegmentHeader._fields_ = [
+    ("flags", StdVideoEncodeH265SliceSegmentHeaderFlags),
+    ("slice_type", c_int32),
+    ("slice_segment_address", c_uint32),
+    ("collocated_ref_idx", c_uint8),
+    ("MaxNumMergeCand", c_uint8),
+    ("slice_cb_qp_offset", c_int8),
+    ("slice_cr_qp_offset", c_int8),
+    ("slice_beta_offset_div2", c_int8),
+    ("slice_tc_offset_div2", c_int8),
+    ("slice_act_y_qp_offset", c_int8),
+    ("slice_act_cb_qp_offset", c_int8),
+    ("slice_act_cr_qp_offset", c_int8),
+    ("slice_qp_delta", c_int8),
+    ("reserved1", c_uint16),
+    ("pWeightTable", POINTER(StdVideoEncodeH265WeightTable)),
+]
+
+StdVideoEncodeH265ReferenceListsInfoFlags._fields_ = [
+    ("ref_pic_list_modification_flag_l0", c_uint32, 1),
+    ("ref_pic_list_modification_flag_l1", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoEncodeH265ReferenceListsInfo._fields_ = [
+    ("flags", StdVideoEncodeH265ReferenceListsInfoFlags),
+    ("num_ref_idx_l0_active_minus1", c_uint8),
+    ("num_ref_idx_l1_active_minus1", c_uint8),
+    ("RefPicList0", (c_uint8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("RefPicList1", (c_uint8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("list_entry_l0", (c_uint8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+    ("list_entry_l1", (c_uint8 * STD_VIDEO_H265_MAX_NUM_LIST_REF)),
+]
+
+StdVideoEncodeH265PictureInfoFlags._fields_ = [
+    ("is_reference", c_uint32, 1),
+    ("IrapPicFlag", c_uint32, 1),
+    ("used_for_long_term_reference", c_uint32, 1),
+    ("discardable_flag", c_uint32, 1),
+    ("cross_layer_bla_flag", c_uint32, 1),
+    ("pic_output_flag", c_uint32, 1),
+    ("no_output_of_prior_pics_flag", c_uint32, 1),
+    ("short_term_ref_pic_set_sps_flag", c_uint32, 1),
+    ("slice_temporal_mvp_enabled_flag", c_uint32, 1),
+    ("reserved", c_uint32, 23),
+]
+
+StdVideoEncodeH265PictureInfo._fields_ = [
+    ("flags", StdVideoEncodeH265PictureInfoFlags),
+    ("pic_type", c_int32),
+    ("sps_video_parameter_set_id", c_uint8),
+    ("pps_seq_parameter_set_id", c_uint8),
+    ("pps_pic_parameter_set_id", c_uint8),
+    ("short_term_ref_pic_set_idx", c_uint8),
+    ("PicOrderCntVal", c_int32),
+    ("TemporalId", c_uint8),
+    ("reserved1", (c_uint8 * 7)),
+    ("pRefLists", POINTER(StdVideoEncodeH265ReferenceListsInfo)),
+    ("pShortTermRefPicSet", POINTER(StdVideoH265ShortTermRefPicSet)),
+    ("pLongTermRefPics", POINTER(StdVideoEncodeH265LongTermRefPics)),
+]
+
+StdVideoEncodeH265ReferenceInfoFlags._fields_ = [
+    ("used_for_long_term_reference", c_uint32, 1),
+    ("unused_for_reference", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoEncodeH265ReferenceInfo._fields_ = [
+    ("flags", StdVideoEncodeH265ReferenceInfoFlags),
+    ("pic_type", c_int32),
+    ("PicOrderCntVal", c_int32),
+    ("TemporalId", c_uint8),
+]
+
+StdVideoVP9ColorConfigFlags._fields_ = [
+    ("color_range", c_uint32, 1),
+    ("reserved", c_uint32, 31),
+]
+
+StdVideoVP9ColorConfig._fields_ = [
+    ("flags", StdVideoVP9ColorConfigFlags),
+    ("BitDepth", c_uint8),
+    ("subsampling_x", c_uint8),
+    ("subsampling_y", c_uint8),
+    ("reserved1", c_uint8),
+    ("color_space", c_int32),
+]
+
+StdVideoVP9LoopFilterFlags._fields_ = [
+    ("loop_filter_delta_enabled", c_uint32, 1),
+    ("loop_filter_delta_update", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoVP9LoopFilter._fields_ = [
+    ("flags", StdVideoVP9LoopFilterFlags),
+    ("loop_filter_level", c_uint8),
+    ("loop_filter_sharpness", c_uint8),
+    ("update_ref_delta", c_uint8),
+    ("loop_filter_ref_deltas", (c_int8 * STD_VIDEO_VP9_MAX_REF_FRAMES)),
+    ("update_mode_delta", c_uint8),
+    ("loop_filter_mode_deltas", (c_int8 * STD_VIDEO_VP9_LOOP_FILTER_ADJUSTMENTS)),
+]
+
+StdVideoVP9SegmentationFlags._fields_ = [
+    ("segmentation_update_map", c_uint32, 1),
+    ("segmentation_temporal_update", c_uint32, 1),
+    ("segmentation_update_data", c_uint32, 1),
+    ("segmentation_abs_or_delta_update", c_uint32, 1),
+    ("reserved", c_uint32, 28),
+]
+
+StdVideoVP9Segmentation._fields_ = [
+    ("flags", StdVideoVP9SegmentationFlags),
+    ("segmentation_tree_probs", (c_uint8 * STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS)),
+    ("segmentation_pred_prob", (c_uint8 * STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB)),
+    ("FeatureEnabled", (c_uint8 * STD_VIDEO_VP9_MAX_SEGMENTS)),
+    ("FeatureData", ((c_int16 * STD_VIDEO_VP9_SEG_LVL_MAX) * STD_VIDEO_VP9_MAX_SEGMENTS)),
+]
+
+StdVideoDecodeVP9PictureInfoFlags._fields_ = [
+    ("error_resilient_mode", c_uint32, 1),
+    ("intra_only", c_uint32, 1),
+    ("allow_high_precision_mv", c_uint32, 1),
+    ("refresh_frame_context", c_uint32, 1),
+    ("frame_parallel_decoding_mode", c_uint32, 1),
+    ("segmentation_enabled", c_uint32, 1),
+    ("show_frame", c_uint32, 1),
+    ("UsePrevFrameMvs", c_uint32, 1),
+    ("reserved", c_uint32, 24),
+]
+
+StdVideoDecodeVP9PictureInfo._fields_ = [
+    ("flags", StdVideoDecodeVP9PictureInfoFlags),
+    ("profile", c_int32),
+    ("frame_type", c_int32),
+    ("frame_context_idx", c_uint8),
+    ("reset_frame_context", c_uint8),
+    ("refresh_frame_flags", c_uint8),
+    ("ref_frame_sign_bias_mask", c_uint8),
+    ("interpolation_filter", c_int32),
+    ("base_q_idx", c_uint8),
+    ("delta_q_y_dc", c_int8),
+    ("delta_q_uv_dc", c_int8),
+    ("delta_q_uv_ac", c_int8),
+    ("tile_cols_log2", c_uint8),
+    ("tile_rows_log2", c_uint8),
+    ("reserved1", (c_uint16 * 3)),
+    ("pColorConfig", POINTER(StdVideoVP9ColorConfig)),
+    ("pLoopFilter", POINTER(StdVideoVP9LoopFilter)),
+    ("pSegmentation", POINTER(StdVideoVP9Segmentation)),
+]
+
+StdVideoAV1ColorConfigFlags._fields_ = [
+    ("mono_chrome", c_uint32, 1),
+    ("color_range", c_uint32, 1),
+    ("separate_uv_delta_q", c_uint32, 1),
+    ("color_description_present_flag", c_uint32, 1),
+    ("reserved", c_uint32, 28),
+]
+
+StdVideoAV1ColorConfig._fields_ = [
+    ("flags", StdVideoAV1ColorConfigFlags),
+    ("BitDepth", c_uint8),
+    ("subsampling_x", c_uint8),
+    ("subsampling_y", c_uint8),
+    ("reserved1", c_uint8),
+    ("color_primaries", c_int32),
+    ("transfer_characteristics", c_int32),
+    ("matrix_coefficients", c_int32),
+    ("chroma_sample_position", c_int32),
+]
+
+StdVideoAV1TimingInfoFlags._fields_ = [
+    ("equal_picture_interval", c_uint32, 1),
+    ("reserved", c_uint32, 31),
+]
+
+StdVideoAV1TimingInfo._fields_ = [
+    ("flags", StdVideoAV1TimingInfoFlags),
+    ("num_units_in_display_tick", c_uint32),
+    ("time_scale", c_uint32),
+    ("num_ticks_per_picture_minus_1", c_uint32),
+]
+
+StdVideoAV1SequenceHeaderFlags._fields_ = [
+    ("still_picture", c_uint32, 1),
+    ("reduced_still_picture_header", c_uint32, 1),
+    ("use_128x128_superblock", c_uint32, 1),
+    ("enable_filter_intra", c_uint32, 1),
+    ("enable_intra_edge_filter", c_uint32, 1),
+    ("enable_interintra_compound", c_uint32, 1),
+    ("enable_masked_compound", c_uint32, 1),
+    ("enable_warped_motion", c_uint32, 1),
+    ("enable_dual_filter", c_uint32, 1),
+    ("enable_order_hint", c_uint32, 1),
+    ("enable_jnt_comp", c_uint32, 1),
+    ("enable_ref_frame_mvs", c_uint32, 1),
+    ("frame_id_numbers_present_flag", c_uint32, 1),
+    ("enable_superres", c_uint32, 1),
+    ("enable_cdef", c_uint32, 1),
+    ("enable_restoration", c_uint32, 1),
+    ("film_grain_params_present", c_uint32, 1),
+    ("timing_info_present_flag", c_uint32, 1),
+    ("initial_display_delay_present_flag", c_uint32, 1),
+    ("reserved", c_uint32, 13),
+]
+
+StdVideoAV1SequenceHeader._fields_ = [
+    ("flags", StdVideoAV1SequenceHeaderFlags),
+    ("seq_profile", c_int32),
+    ("frame_width_bits_minus_1", c_uint8),
+    ("frame_height_bits_minus_1", c_uint8),
+    ("max_frame_width_minus_1", c_uint16),
+    ("max_frame_height_minus_1", c_uint16),
+    ("delta_frame_id_length_minus_2", c_uint8),
+    ("additional_frame_id_length_minus_1", c_uint8),
+    ("order_hint_bits_minus_1", c_uint8),
+    ("seq_force_integer_mv", c_uint8),
+    ("seq_force_screen_content_tools", c_uint8),
+    ("reserved1", (c_uint8 * 5)),
+    ("pColorConfig", POINTER(StdVideoAV1ColorConfig)),
+    ("pTimingInfo", POINTER(StdVideoAV1TimingInfo)),
+]
+
+StdVideoAV1LoopFilterFlags._fields_ = [
+    ("loop_filter_delta_enabled", c_uint32, 1),
+    ("loop_filter_delta_update", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoAV1LoopFilter._fields_ = [
+    ("flags", StdVideoAV1LoopFilterFlags),
+    ("loop_filter_level", (c_uint8 * STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS)),
+    ("loop_filter_sharpness", c_uint8),
+    ("update_ref_delta", c_uint8),
+    ("loop_filter_ref_deltas", (c_int8 * STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME)),
+    ("update_mode_delta", c_uint8),
+    ("loop_filter_mode_deltas", (c_int8 * STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS)),
+]
+
+StdVideoAV1QuantizationFlags._fields_ = [
+    ("using_qmatrix", c_uint32, 1),
+    ("diff_uv_delta", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoAV1Quantization._fields_ = [
+    ("flags", StdVideoAV1QuantizationFlags),
+    ("base_q_idx", c_uint8),
+    ("DeltaQYDc", c_int8),
+    ("DeltaQUDc", c_int8),
+    ("DeltaQUAc", c_int8),
+    ("DeltaQVDc", c_int8),
+    ("DeltaQVAc", c_int8),
+    ("qm_y", c_uint8),
+    ("qm_u", c_uint8),
+    ("qm_v", c_uint8),
+]
+
+StdVideoAV1Segmentation._fields_ = [
+    ("FeatureEnabled", (c_uint8 * STD_VIDEO_AV1_MAX_SEGMENTS)),
+    ("FeatureData", ((c_int16 * STD_VIDEO_AV1_SEG_LVL_MAX) * STD_VIDEO_AV1_MAX_SEGMENTS)),
+]
+
+StdVideoAV1TileInfoFlags._fields_ = [
+    ("uniform_tile_spacing_flag", c_uint32, 1),
+    ("reserved", c_uint32, 31),
+]
+
+StdVideoAV1TileInfo._fields_ = [
+    ("flags", StdVideoAV1TileInfoFlags),
+    ("TileCols", c_uint8),
+    ("TileRows", c_uint8),
+    ("context_update_tile_id", c_uint16),
+    ("tile_size_bytes_minus_1", c_uint8),
+    ("reserved1", (c_uint8 * 7)),
+    ("pMiColStarts", POINTER(c_uint16)),
+    ("pMiRowStarts", POINTER(c_uint16)),
+    ("pWidthInSbsMinus1", POINTER(c_uint16)),
+    ("pHeightInSbsMinus1", POINTER(c_uint16)),
+]
+
+StdVideoAV1CDEF._fields_ = [
+    ("cdef_damping_minus_3", c_uint8),
+    ("cdef_bits", c_uint8),
+    ("cdef_y_pri_strength", (c_uint8 * STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS)),
+    ("cdef_y_sec_strength", (c_uint8 * STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS)),
+    ("cdef_uv_pri_strength", (c_uint8 * STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS)),
+    ("cdef_uv_sec_strength", (c_uint8 * STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS)),
+]
+
+StdVideoAV1LoopRestoration._fields_ = [
+    ("FrameRestorationType", (c_int32 * STD_VIDEO_AV1_MAX_NUM_PLANES)),
+    ("LoopRestorationSize", (c_uint16 * STD_VIDEO_AV1_MAX_NUM_PLANES)),
+]
+
+StdVideoAV1GlobalMotion._fields_ = [
+    ("GmType", (c_uint8 * STD_VIDEO_AV1_NUM_REF_FRAMES)),
+    ("gm_params", ((c_int32 * STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS) * STD_VIDEO_AV1_NUM_REF_FRAMES)),
+]
+
+StdVideoAV1FilmGrainFlags._fields_ = [
+    ("chroma_scaling_from_luma", c_uint32, 1),
+    ("overlap_flag", c_uint32, 1),
+    ("clip_to_restricted_range", c_uint32, 1),
+    ("update_grain", c_uint32, 1),
+    ("reserved", c_uint32, 28),
+]
+
+StdVideoAV1FilmGrain._fields_ = [
+    ("flags", StdVideoAV1FilmGrainFlags),
+    ("grain_scaling_minus_8", c_uint8),
+    ("ar_coeff_lag", c_uint8),
+    ("ar_coeff_shift_minus_6", c_uint8),
+    ("grain_scale_shift", c_uint8),
+    ("grain_seed", c_uint16),
+    ("film_grain_params_ref_idx", c_uint8),
+    ("num_y_points", c_uint8),
+    ("point_y_value", (c_uint8 * STD_VIDEO_AV1_MAX_NUM_Y_POINTS)),
+    ("point_y_scaling", (c_uint8 * STD_VIDEO_AV1_MAX_NUM_Y_POINTS)),
+    ("num_cb_points", c_uint8),
+    ("point_cb_value", (c_uint8 * STD_VIDEO_AV1_MAX_NUM_CB_POINTS)),
+    ("point_cb_scaling", (c_uint8 * STD_VIDEO_AV1_MAX_NUM_CB_POINTS)),
+    ("num_cr_points", c_uint8),
+    ("point_cr_value", (c_uint8 * STD_VIDEO_AV1_MAX_NUM_CR_POINTS)),
+    ("point_cr_scaling", (c_uint8 * STD_VIDEO_AV1_MAX_NUM_CR_POINTS)),
+    ("ar_coeffs_y_plus_128", (c_int8 * STD_VIDEO_AV1_MAX_NUM_POS_LUMA)),
+    ("ar_coeffs_cb_plus_128", (c_int8 * STD_VIDEO_AV1_MAX_NUM_POS_CHROMA)),
+    ("ar_coeffs_cr_plus_128", (c_int8 * STD_VIDEO_AV1_MAX_NUM_POS_CHROMA)),
+    ("cb_mult", c_uint8),
+    ("cb_luma_mult", c_uint8),
+    ("cb_offset", c_uint16),
+    ("cr_mult", c_uint8),
+    ("cr_luma_mult", c_uint8),
+    ("cr_offset", c_uint16),
+]
+
+StdVideoDecodeAV1PictureInfoFlags._fields_ = [
+    ("error_resilient_mode", c_uint32, 1),
+    ("disable_cdf_update", c_uint32, 1),
+    ("use_superres", c_uint32, 1),
+    ("render_and_frame_size_different", c_uint32, 1),
+    ("allow_screen_content_tools", c_uint32, 1),
+    ("is_filter_switchable", c_uint32, 1),
+    ("force_integer_mv", c_uint32, 1),
+    ("frame_size_override_flag", c_uint32, 1),
+    ("buffer_removal_time_present_flag", c_uint32, 1),
+    ("allow_intrabc", c_uint32, 1),
+    ("frame_refs_short_signaling", c_uint32, 1),
+    ("allow_high_precision_mv", c_uint32, 1),
+    ("is_motion_mode_switchable", c_uint32, 1),
+    ("use_ref_frame_mvs", c_uint32, 1),
+    ("disable_frame_end_update_cdf", c_uint32, 1),
+    ("allow_warped_motion", c_uint32, 1),
+    ("reduced_tx_set", c_uint32, 1),
+    ("reference_select", c_uint32, 1),
+    ("skip_mode_present", c_uint32, 1),
+    ("delta_q_present", c_uint32, 1),
+    ("delta_lf_present", c_uint32, 1),
+    ("delta_lf_multi", c_uint32, 1),
+    ("segmentation_enabled", c_uint32, 1),
+    ("segmentation_update_map", c_uint32, 1),
+    ("segmentation_temporal_update", c_uint32, 1),
+    ("segmentation_update_data", c_uint32, 1),
+    ("UsesLr", c_uint32, 1),
+    ("usesChromaLr", c_uint32, 1),
+    ("apply_grain", c_uint32, 1),
+    ("reserved", c_uint32, 3),
+]
+
+StdVideoDecodeAV1PictureInfo._fields_ = [
+    ("flags", StdVideoDecodeAV1PictureInfoFlags),
+    ("frame_type", c_int32),
+    ("current_frame_id", c_uint32),
+    ("OrderHint", c_uint8),
+    ("primary_ref_frame", c_uint8),
+    ("refresh_frame_flags", c_uint8),
+    ("reserved1", c_uint8),
+    ("interpolation_filter", c_int32),
+    ("TxMode", c_int32),
+    ("delta_q_res", c_uint8),
+    ("delta_lf_res", c_uint8),
+    ("SkipModeFrame", (c_uint8 * STD_VIDEO_AV1_SKIP_MODE_FRAMES)),
+    ("coded_denom", c_uint8),
+    ("reserved2", (c_uint8 * 3)),
+    ("OrderHints", (c_uint8 * STD_VIDEO_AV1_NUM_REF_FRAMES)),
+    ("expectedFrameId", (c_uint32 * STD_VIDEO_AV1_NUM_REF_FRAMES)),
+    ("pTileInfo", POINTER(StdVideoAV1TileInfo)),
+    ("pQuantization", POINTER(StdVideoAV1Quantization)),
+    ("pSegmentation", POINTER(StdVideoAV1Segmentation)),
+    ("pLoopFilter", POINTER(StdVideoAV1LoopFilter)),
+    ("pCDEF", POINTER(StdVideoAV1CDEF)),
+    ("pLoopRestoration", POINTER(StdVideoAV1LoopRestoration)),
+    ("pGlobalMotion", POINTER(StdVideoAV1GlobalMotion)),
+    ("pFilmGrain", POINTER(StdVideoAV1FilmGrain)),
+]
+
+StdVideoDecodeAV1ReferenceInfoFlags._fields_ = [
+    ("disable_frame_end_update_cdf", c_uint32, 1),
+    ("segmentation_enabled", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoDecodeAV1ReferenceInfo._fields_ = [
+    ("flags", StdVideoDecodeAV1ReferenceInfoFlags),
+    ("frame_type", c_uint8),
+    ("RefFrameSignBias", c_uint8),
+    ("OrderHint", c_uint8),
+    ("SavedOrderHints", (c_uint8 * STD_VIDEO_AV1_NUM_REF_FRAMES)),
+]
+
+StdVideoEncodeAV1ExtensionHeader._fields_ = [
+    ("temporal_id", c_uint8),
+    ("spatial_id", c_uint8),
+]
+
+StdVideoEncodeAV1DecoderModelInfo._fields_ = [
+    ("buffer_delay_length_minus_1", c_uint8),
+    ("buffer_removal_time_length_minus_1", c_uint8),
+    ("frame_presentation_time_length_minus_1", c_uint8),
+    ("reserved1", c_uint8),
+    ("num_units_in_decoding_tick", c_uint32),
+]
+
+StdVideoEncodeAV1OperatingPointInfoFlags._fields_ = [
+    ("decoder_model_present_for_this_op", c_uint32, 1),
+    ("low_delay_mode_flag", c_uint32, 1),
+    ("initial_display_delay_present_for_this_op", c_uint32, 1),
+    ("reserved", c_uint32, 29),
+]
+
+StdVideoEncodeAV1OperatingPointInfo._fields_ = [
+    ("flags", StdVideoEncodeAV1OperatingPointInfoFlags),
+    ("operating_point_idc", c_uint16),
+    ("seq_level_idx", c_uint8),
+    ("seq_tier", c_uint8),
+    ("decoder_buffer_delay", c_uint32),
+    ("encoder_buffer_delay", c_uint32),
+    ("initial_display_delay_minus_1", c_uint8),
+]
+
+StdVideoEncodeAV1PictureInfoFlags._fields_ = [
+    ("error_resilient_mode", c_uint32, 1),
+    ("disable_cdf_update", c_uint32, 1),
+    ("use_superres", c_uint32, 1),
+    ("render_and_frame_size_different", c_uint32, 1),
+    ("allow_screen_content_tools", c_uint32, 1),
+    ("is_filter_switchable", c_uint32, 1),
+    ("force_integer_mv", c_uint32, 1),
+    ("frame_size_override_flag", c_uint32, 1),
+    ("buffer_removal_time_present_flag", c_uint32, 1),
+    ("allow_intrabc", c_uint32, 1),
+    ("frame_refs_short_signaling", c_uint32, 1),
+    ("allow_high_precision_mv", c_uint32, 1),
+    ("is_motion_mode_switchable", c_uint32, 1),
+    ("use_ref_frame_mvs", c_uint32, 1),
+    ("disable_frame_end_update_cdf", c_uint32, 1),
+    ("allow_warped_motion", c_uint32, 1),
+    ("reduced_tx_set", c_uint32, 1),
+    ("skip_mode_present", c_uint32, 1),
+    ("delta_q_present", c_uint32, 1),
+    ("delta_lf_present", c_uint32, 1),
+    ("delta_lf_multi", c_uint32, 1),
+    ("segmentation_enabled", c_uint32, 1),
+    ("segmentation_update_map", c_uint32, 1),
+    ("segmentation_temporal_update", c_uint32, 1),
+    ("segmentation_update_data", c_uint32, 1),
+    ("UsesLr", c_uint32, 1),
+    ("usesChromaLr", c_uint32, 1),
+    ("show_frame", c_uint32, 1),
+    ("showable_frame", c_uint32, 1),
+    ("reserved", c_uint32, 3),
+]
+
+StdVideoEncodeAV1PictureInfo._fields_ = [
+    ("flags", StdVideoEncodeAV1PictureInfoFlags),
+    ("frame_type", c_int32),
+    ("frame_presentation_time", c_uint32),
+    ("current_frame_id", c_uint32),
+    ("order_hint", c_uint8),
+    ("primary_ref_frame", c_uint8),
+    ("refresh_frame_flags", c_uint8),
+    ("coded_denom", c_uint8),
+    ("render_width_minus_1", c_uint16),
+    ("render_height_minus_1", c_uint16),
+    ("interpolation_filter", c_int32),
+    ("TxMode", c_int32),
+    ("delta_q_res", c_uint8),
+    ("delta_lf_res", c_uint8),
+    ("ref_order_hint", (c_uint8 * STD_VIDEO_AV1_NUM_REF_FRAMES)),
+    ("ref_frame_idx", (c_int8 * STD_VIDEO_AV1_REFS_PER_FRAME)),
+    ("reserved1", (c_uint8 * 3)),
+    ("delta_frame_id_minus_1", (c_uint32 * STD_VIDEO_AV1_REFS_PER_FRAME)),
+    ("pTileInfo", POINTER(StdVideoAV1TileInfo)),
+    ("pQuantization", POINTER(StdVideoAV1Quantization)),
+    ("pSegmentation", POINTER(StdVideoAV1Segmentation)),
+    ("pLoopFilter", POINTER(StdVideoAV1LoopFilter)),
+    ("pCDEF", POINTER(StdVideoAV1CDEF)),
+    ("pLoopRestoration", POINTER(StdVideoAV1LoopRestoration)),
+    ("pGlobalMotion", POINTER(StdVideoAV1GlobalMotion)),
+    ("pExtensionHeader", POINTER(StdVideoEncodeAV1ExtensionHeader)),
+    ("pBufferRemovalTimes", POINTER(c_uint32)),
+]
+
+StdVideoEncodeAV1ReferenceInfoFlags._fields_ = [
+    ("disable_frame_end_update_cdf", c_uint32, 1),
+    ("segmentation_enabled", c_uint32, 1),
+    ("reserved", c_uint32, 30),
+]
+
+StdVideoEncodeAV1ReferenceInfo._fields_ = [
+    ("flags", StdVideoEncodeAV1ReferenceInfoFlags),
+    ("RefFrameId", c_uint32),
+    ("frame_type", c_int32),
+    ("OrderHint", c_uint8),
+    ("reserved1", (c_uint8 * 3)),
+    ("pExtensionHeader", POINTER(StdVideoEncodeAV1ExtensionHeader)),
 ]
