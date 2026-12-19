@@ -1,4 +1,4 @@
-from model import C_Type
+from scripts.model import C_Type
 
 class C_Type_Parser:
     

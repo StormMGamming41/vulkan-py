@@ -50,11 +50,11 @@ class Define_Parser(Base_Parser):
             )
 
             group = registry.enums_groups.setdefault(
-                "VideoConstants",
+                "Extension Constants",
                 Enums_Group(
-                    name="VideoConstants",
+                    name="Extension Constants",
                     type=None,
-                    comment="Video constants",
+                    comment="Extension constants: spec versions, extension names",
                 ),
             )
 

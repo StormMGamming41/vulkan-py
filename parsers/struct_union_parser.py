@@ -1,4 +1,4 @@
-from model import Registry, Struct, Member, C_Type
+from scripts.model import Registry, Struct, Member, C_Type
 from .common import parse_member
 from .base import Base_Parser
 

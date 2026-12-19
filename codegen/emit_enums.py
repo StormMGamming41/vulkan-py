@@ -37,8 +37,12 @@ def emit_enums(registry: Registry) -> str:
         if group.type == "constants" or group.name == "API Constants":
             continue
         if group.type is None:
+            # plain constants; extension names as bytes, ready for ppEnabledExtensionNames (c_char_p)
             for value in group.values:
-                lines.append(f"{value.name} = {value.value}")
+                text = value.value
+                if text.startswith('"'):
+                    text = "b" + text
+                lines.append(f"{value.name} = {text}")
             lines.append("")
             continue
 

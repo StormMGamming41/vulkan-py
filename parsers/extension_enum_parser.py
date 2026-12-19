@@ -55,20 +55,22 @@ class Extension_Enum_Parser(Base_Parser):
             for require in extension.findall("require"):
                 for enum_el in require.findall("enum"):
 
-                    # Video.xml constants such as:
-                    # STD_VIDEO_H264_CPB_CNT_LIST_SIZE = 32
-                    # VK_STD_VULKAN_VIDEO_CODEC_H264_DECODE_API_VERSION_1_0_0
+                    # Plain constants of an extension, e.g. from vk.xml
+                    #   VK_KHR_SWAPCHAIN_SPEC_VERSION = 70, VK_KHR_SWAPCHAIN_EXTENSION_NAME = "VK_KHR_swapchain"
+                    # and from video.xml
+                    #   STD_VIDEO_H264_CPB_CNT_LIST_SIZE = 32,
+                    #   VK_STD_VULKAN_VIDEO_CODEC_H264_DECODE_SPEC_VERSION = VK_STD_..._API_VERSION_1_0_0
                     if (
                         enum_el.get("value") is not None
                         and enum_el.get("extends") is None
                         and enum_el.get("offset") is None
                     ):
                         group = registry.enums_groups.setdefault(
-                            "VideoConstants",
+                            "Extension Constants",
                             Enums_Group(
-                                name="VideoConstants",
+                                name="Extension Constants",
                                 type=None,
-                                comment="Video codec constants",
+                                comment="Extension constants: spec versions, extension names",
                             ),
                         )
 

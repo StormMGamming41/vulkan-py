@@ -1,5 +1,5 @@
 
-from model import Registry, Bitmask
+from scripts.model import Registry, Bitmask
 from parsers.c_type_parser import C_Type_Parser
 from .base import Base_Parser
 
