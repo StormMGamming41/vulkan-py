@@ -60,7 +60,21 @@ The full step-by-step guide builds a Vulkan 1.3 Hello Triangle application using
 
 ## Status
 
-`vulkan_py` is **Production/Stable**. The generator and full API surface work end to end and it's actively used to build real renderers — issues are still welcome, but it's no longer considered early/experimental.
+`vulkan_py` is **Beta**. The generator and full API surface work end to end and it's actively used to build real renderers — issues are still welcome, but it's no longer considered early/experimental.
+
+## About the Developer
+
+Hey! I'm the person behind **vulkan-py**, and I wanted to share a little about myself and the circumstances behind this project.
+
+First of all, I'm not a company or a team. I'm just a high school student working on this project independently. Alongside development, I have my academics to take care of, and I'm also preparing for competitive entrance examinations. Balancing all of this isn't always easy, and I have to divide my time between my studies, preparation, and the project.
+
+I have a lot planned for vulkan-py, and I genuinely want to take it much further. I know people have been waiting for a project like this for quite some time, and I understand that expectations are high. I'm willing to put in the work, but I also hope you understand that I have other priorities and limited time and resources.
+
+This doesn't mean I don't care about the project or its future. I simply can't work on it at the same pace as someone who can dedicate all their time to development.
+
+I really appreciate everyone who's interested in vulkan-py, whether you're using it, following its development, reporting issues, or contributing. Your support means a lot.
+
+Thanks for understanding!
 
 ## Contributing
 
