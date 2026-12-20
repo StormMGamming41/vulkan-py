@@ -1,185 +1,114 @@
 
+<!--
+Copyright (C) 2026 StormMGamming41
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
 
-# Window
+# 1. Creating a Window
 
 ## Introduction
 
-The ending of the setup guide might have been a bit misleading, but there's one more thing we need to take care of before working with Vulkan.
+Before Vulkan can present an image, the application needs a native window and a platform-specific surface associated with it. Vulkan deliberately does not create windows itself. We will use [GLFW](https://www.glfw.org/) for window creation and event handling.
 
-We'll set that up in this chapter. The actual Vulkan concepts begin in the next one.
-
-For making a Vulkan application (or any graphics-related application in general), the first thing we need to do is set up a window. In this example, we'll be using the `glfw` library to handle the windowing part of the application.
-
-## Installation
-
-This installation is also pretty straightforward and similar to the way we installed the binding package.
-
-Run the following command in your terminal:
+Install it with:
 
 ```bash
 pip install glfw
 ```
 
-That's all! Now let's write some actual code.
+We ask GLFW not to create an OpenGL context because rendering will be performed by Vulkan.
 
-## Let's Begin
+## Application skeleton
 
-First, let's define a basic structure for our application. We'll be adding more functionality to this class as we progress through the tutorial.
+Create `hello_triangle_wrp.py` and begin with this structure:
 
 ```python
+import os
+from ctypes import byref, c_void_p
+
 import glfw
+import vulkan_py as vk
+
+UINT64_MAX = 0xFFFFFFFFFFFFFFFF
+SHADERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shaders")
 
 
-class HelloTriangle:
-
-    def __init__(self, name: str, res: tuple[int, int] = (800, 600)):
-
+class App:
+    def __init__(self, name="vulkan_py triangle", res=(800, 600)):
         self.name = name
         self.res = res
-        self.window = None
-        self.glfw_initialized = False
 
-    def initialize(self):
+    def init_window(self):
+        ...
 
-        pass
+    def init_vulkan(self):
+        ...
 
     def main_loop(self):
+        ...
 
-        pass
-
-    def cleanup(self):
-
-        pass
+    def run(self):
+        ...
 ```
 
-Nothing complicated here. We're simply defining a class that will handle the initialization, main loop and cleanup of our application.
+The `SHADERS` path is relative to the script rather than the current working directory. This means the program can be launched from another directory and still find its shaders, provided the `shaders` folder remains beside the script.
 
-## Creating the Window
+## Creating the window
 
-Now comes the actual window creation part. Add the following function to our class:
+Add `init_window`:
 
 ```python
 def init_window(self):
-
     if not glfw.init():
         raise RuntimeError("glfw.init() failed")
 
-    self.glfw_initialized = True
-
     glfw.window_hint(glfw.CLIENT_API, glfw.NO_API)
-    glfw.window_hint(glfw.RESIZABLE, glfw.FALSE)
+    glfw.window_hint(glfw.RESIZABLE, False)
 
     self.window = glfw.create_window(
-        self.res[0],
-        self.res[1],
-        self.name,
-        None,
-        None
+        self.res[0], self.res[1], self.name, None, None
     )
 
     if not self.window:
+        glfw.terminate()
         raise RuntimeError("glfw.create_window() failed")
 ```
 
-Let's go through what's happening here:
+`glfw.init()` initializes GLFW. `CLIENT_API = NO_API` tells GLFW not to create an OpenGL or OpenGL ES context. `RESIZABLE` is disabled in this first example to keep swapchain recreation out of the initial tutorial; window resizing and swapchain recreation can be added later.
 
-- `glfw.init()` initializes the GLFW library. We need to do this before using its windowing functionality.
-- `glfw.window_hint()` allows us to specify certain properties for the window we're about to create.
-- `glfw.CLIENT_API` specifies which graphics API GLFW should use to create the window.
-- `glfw.NO_API` tells GLFW not to create an OpenGL or OpenGL ES context. Since we're using Vulkan, we don't need one.
-- `glfw.RESIZABLE` specifies whether the window can be resized.
-- `glfw.FALSE` tells GLFW to disable resizing.
-- `glfw.create_window()` finally creates our window using the properties we've specified.
+The final two arguments to `glfw.create_window` are the monitor and a shared window. Passing `None` creates a normal window.
 
-You might have noticed that we're passing `None` twice to `glfw.create_window()`. These arguments are for the monitor and shared window respectively. We don't need either of them for now.
+## Event loop and cleanup
 
-## Putting Everything Together
-
-Now that we have our window creation function, let's put it to use.
-
-In `initialize()`, call our newly created function:
-
-```python
-def initialize(self):
-
-    self.init_window()
-```
-
-Next, let's implement our main loop:
+For now, the main loop only processes window events:
 
 ```python
 def main_loop(self):
-
     while not glfw.window_should_close(self.window):
         glfw.poll_events()
 ```
 
-`glfw.window_should_close()` checks whether the window has received a close request.
+`glfw.poll_events()` dispatches pending input and window events. `window_should_close()` becomes true after the user requests that the window close.
 
-`glfw.poll_events()` processes pending window events, such as keyboard input, mouse input and window close requests.
-
-For now, we're not doing anything with these events. We'll get to that later.
-
-Finally, let's implement the cleanup function:
-
-```python
-def cleanup(self):
-
-    if self.window:
-        glfw.destroy_window(self.window)
-        self.window = None
-
-    if self.glfw_initialized:
-        glfw.terminate()
-        self.glfw_initialized = False
-```
-
-We use `glfw.destroy_window()` to destroy our window and `glfw.terminate()` to shut down GLFW and release its resources.
-
-## Running the Application
-
-We're almost done! We just need a way to bring everything together.
-
-Add the following function to our class:
+We will add Vulkan initialization and resource cleanup in later chapters. For the moment, a minimal `run` method can initialize GLFW, create the window, process events, and always release GLFW resources:
 
 ```python
 def run(self):
+    self.init_window()
+    try:
+        self.main_loop()
+    finally:
+        if self.window:
+            glfw.destroy_window(self.window)
+        glfw.terminate()
 
-    self.initialize()
-    self.main_loop()
 
-    self.cleanup()
-```
-
-This ensures that our cleanup function is called even if an error occurs during initialization or while running the application.
-
-Now, outside the class, add:
-
-```python
 if __name__ == "__main__":
-
-    app = HelloTriangle("Hello Vulkan")
-    app.run()
+    App().run()
 ```
 
-And that's it!
-
-Run your Python file, and you should see a blank window titled **Hello Vulkan**.
+Run the script. You should see a blank window. There is no Vulkan rendering yet; this chapter only establishes the window that Vulkan will present into.
 
 ---
 
-In the next chapter, we'll finally be creating our first **Vulkan object**: a `VkInstance` object, which serves as the connection between our application and the Vulkan API.
-
----
-
-[← Previous](get_started.md)
-
-[Next →](2_instance.md)
-
----
-
-## Files
-
-- [`main.py`](code/main.py)
-
----
+[← Previous](get_started.md) · [Next →](2_instance.md)

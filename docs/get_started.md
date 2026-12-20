@@ -1,128 +1,78 @@
-# Getting Started
 
-## Index
+<!--
+Copyright (C) 2026 StormMGamming41
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
+# Vulkan-Py Tutorial: Getting Started
+
+## Tutorial roadmap
+
+This first part builds a complete **Hello Triangle** application using Vulkan-Py. It ends when the triangle is rendered and presented, including the synchronization needed to safely process frames.
 
 1. [Window](1_window.md)
-2. [Instance](2_instance.md)  
-  2.1. [Vulkan Commands](2.1_commands.md)
-3. [Debug Messenger](3_debug_messenger.md)
-
----
-
-> [!NOTE]
-> This is a rewrite of the previous guide due to some mistakes and inconsistencies in the earlier version.
->
-> If you encounter any difficulties while following this guide, I apologize in advance.
->
-> Special thanks to @Evolution0 for bringing these issues to my attention.
+2. [Vulkan instance](2_instance.md)
+3. [Vulkan commands and the wrapper API](2.1_commands.md)
+4. [Validation layers and debug messages](3_validation_layers.md)
+5. [Physical device and queue families](4_physical_device.md)
+6. [Logical device and queues](5_logical_device.md)
+7. [Window surface and swapchain](6_swapchain.md)
+8. [Swapchain image views](7_image_views.md)
+9. [Graphics pipeline and shaders](8_graphics_pipeline.md)
+10. [Command pool and command buffers](9_command_buffers.md)
+11. [Rendering and presentation](10_rendering.md)
+12. [Frames in flight](11_frames_in_flight.md)
 
 ## Introduction
 
-**Vulkan-Py** is a Python binding for the [Vulkan® API](https://www.vulkan.org/), designed to make Vulkan accessible to Python developers while retaining the flexibility and control that Vulkan provides.
+[Vulkan](https://www.vulkan.org/) is a low-level, cross-platform graphics and compute API. It gives an application explicit control over GPU resources, command submission, and synchronization. That control is powerful, but it also means that Vulkan requires more setup than APIs that hide these details.
 
-The goal of this project is to bring Vulkan's capabilities to Python without hiding the underlying API behind excessive abstractions. The binding aims to stay close to Vulkan itself, allowing developers to work with familiar Vulkan concepts, structures, handles and functions directly from Python.
+**Vulkan-Py** provides Python bindings generated from Khronos' `vk.xml`, together with a wrapper layer for Vulkan handles, structures, and commands. The aim of this tutorial is to teach Vulkan itself while using those wrappers to make Python code less cumbersome. The wrappers do not remove Vulkan's rules: image layouts, queue capabilities, synchronization, object lifetime, and feature requirements still matter.
 
-This guide will walk you through using Vulkan-Py, starting with the initial setup and gradually moving towards more complex concepts and practical implementations. It follows the official [Khronos Vulkan Tutorial](https://docs.vulkan.org/tutorial/latest/00_Introduction.html), with examples adapted to Python and this binding.
+The tutorial follows the progression of the [official Khronos Vulkan Tutorial](https://docs.vulkan.org/tutorial/latest/00_Introduction.html), but the implementation is adapted to the project in this repository. In particular, the example uses **Vulkan 1.3 dynamic rendering and Synchronization 2**. It therefore does not create a traditional render pass or framebuffer.
 
 ## Requirements
 
-Before getting started with Vulkan-Py, there are a few things you'll need to have set up on your system.
+- **Python**: Python 3.12 is the development version used for this project. Other versions may work if the package dependencies and generated bindings are compatible.
+- **Vulkan-capable GPU and driver**: The installed driver must expose Vulkan 1.3 and the features used by the sample, including `dynamicRendering` and `synchronization2`.
+- **Vulkan SDK**: Recommended for the validation layers and development utilities. Install it from the [LunarG Vulkan SDK page](https://vulkan.lunarg.com/sdk/home).
+- **Vulkan-Py**: Install the package with `pip install vulkan-py`, or install the local project in editable mode while developing it.
+- **GLFW**: Install with `pip install glfw`.
 
-- **Python** – I'd recommend using *Python 3.12*, as that's the version I used during development. However, you're free to use any other version, provided it's compatible with the version of Vulkan-Py you're installing.
+The example also expects precompiled SPIR-V shader files in its `shaders` directory. The repository includes both GLSL source files and their `.spv` outputs.
 
-  - [Download Python](https://www.python.org/downloads/)
+## Verify the environment
 
-- **Vulkan SDK** – You'll need the official [Vulkan SDK by LunarG](https://vulkan.lunarg.com/sdk/home) for development. It provides useful tools, validation layers and other resources that make working with Vulkan considerably easier.
-
-  - [Vulkan SDK Installation Guide](https://docs.vulkan.org/guide/latest/loader.html)
-
-- **Vulkan-capable GPU and drivers** – You'll need a GPU with Vulkan support and the appropriate graphics drivers installed. Make sure your GPU and drivers support the Vulkan version you intend to use.
-
-  - [Vulkan Hardware Database](https://vulkan.gpuinfo.org/)
-
-- **Vulkan-Py** – This is the package this guide is all about, and we'll be building some cool stuff with it!
-
-  Installing it is pretty straightforward. You'll just need Python and pip installed on your system. Open PowerShell, Command Prompt, or your IDE's terminal and run:
-
-  ```bash
-  pip install vulkan-py
-  ```
-
-  And that's pretty much it!
-
-- **An IDE or Text Editor** – This one's optional. Any text editor that supports Python will work, but I'd recommend using an IDE as it provides useful tools and features that make development easier.
-
-  I personally use [Visual Studio Code](https://code.visualstudio.com/), but feel free to use whichever editor you're comfortable with.
-
-## Verifying Your Installation
-
-Before moving on, let's make sure everything is properly installed and Vulkan is accessible on your system.
-
-We'll perform few simple checks:
-
-### 1. Checking Vulkan-Py
-
-First, let's verify that Python can successfully import the package.
-
-Open your terminal and run:
+Check that Python can import the package:
 
 ```bash
-python -c "import vulkan_py; print('Vulkan-Py imported successfully!')"
+python -c "import vulkan_py; print('Vulkan-Py imported successfully')"
 ```
 
-If everything is set up correctly, you should see:
-
-```text
-Vulkan-Py imported successfully!
-```
-
-If you encounter an `ImportError` or `ModuleNotFoundError`, make sure you've installed the package in the Python environment you're currently using.
-
-### 2. Checking Vulkan Runtime
-
-Next, we need to verify that your system can actually communicate with a Vulkan-capable GPU.
-
-Fortunately, the Vulkan SDK provides a utility called `vulkaninfo`, which gathers information about your Vulkan installation and available devices.
-
-Open your terminal and execute:
+Then check that the Vulkan loader can see a device:
 
 ```bash
 vulkaninfo --summary
 ```
 
-On Windows, if the command isn't available, you can try running the SDK's version instead:
+The `vkcube` utility, supplied with the Vulkan SDK on supported platforms, is another useful independent check that the driver and presentation stack work.
 
-```powershell
-vulkaninfoSDK --summary
-```
+## About the example location
 
-If everything is working correctly, you should see information about your Vulkan instance and available physical devices, including their supported Vulkan API versions.
+The published tutorial example is intended to live in `example/hello_triangle_wrp.py`, with shaders in `example/shaders/`. The copy currently placed under `src/` in this development archive is a temporary testing arrangement and is **not** the intended published location. The sample locates shaders relative to `__file__`, so keep the `shaders` directory beside the script when moving it back to `example/`.
 
-For example, you should be able to identify your GPU under the device summary.
+## How to read the code examples
 
-> [!TIP]
-> You can run `vulkaninfo` without any arguments to get more detailed information about your Vulkan installation, including supported extensions, device properties and available layers.
+The tutorial uses `import vulkan_py as vk` consistently. This keeps Vulkan names visibly associated with the package and avoids importing hundreds of generated names into the global namespace.
 
-### 3. Running the Vulkan Cube
+There are three layers to recognize:
 
-Now for something a little more interesting!
+1. **Vulkan data types**, such as `VkInstanceCreateInfo` and `VkImageViewCreateInfo`.
+2. **Vulkan-Py handle wrappers**, such as `vk.Instance`, `vk.Device`, `vk.SwapchainKHR`, and `vk.ImageView`. These represent Vulkan handles and track parent/child ownership.
+3. **Wrapped commands**, such as `vk.vkGetPhysicalDeviceProperties(...)`, which provide Python-friendly argument and output handling for many Vulkan calls.
 
-Try running:
-
-```bash
-vkcube
-```
-
-### 4. All Set!
-
-If both checks completed successfully, you're good to go!
-
-Your Python environment can import Vulkan-Py, and your system has a working Vulkan runtime with a compatible device.
-
-We can finally move on to the interesting part: writing some actual Vulkan code!
+Some operations still involve an external library. GLFW creates the window and the native Vulkan surface, while Vulkan-Py adopts the resulting surface handle so that its lifetime is associated with the instance.
 
 ---
 
 [Next →](1_window.md)
-
----
