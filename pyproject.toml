@@ -1,10 +1,16 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "vulkan_py"
 version = "1.2.0"
-description = "Actual ultimate Python binding for Vulkan after the realitix project went cold. This package supports lastest release of the Vulkan SDK and API, and require zero dependencies"
+description = "A modern, dependency-free Python binding for the Vulkan API, supporting Vulkan SDK releases."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "GPL-3.0-or-later" }
+
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "COPYRIGHT", "THIRD_PARTY_NOTICES.md"]
 
 authors = [
     { name = "Gorank Panwar" }
@@ -17,11 +23,12 @@ keywords = [
     "bindings",
     "code-generation",
     "api",
-    "vulkan api"
+    "graphics",
+    "gpu"
 ]
 
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -35,8 +42,11 @@ examples = [
     "glfw>=2.0"
 ]
 
+[project.urls]
+Homepage = "https://github.com/Stormblade41/vulkan-py"
+Repository = "https://github.com/Stormblade41/vulkan-py"
+Issues = "https://github.com/Stormblade41/vulkan-py/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-vulkan_py = ["*.py"]
+include = ["vulkan_py*"]
