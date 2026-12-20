@@ -5,6 +5,7 @@
 
 from scripts.resolve import topological_sort_structs, build_extension_map
 from scripts.parser import Registry_Parser
+from scripts.write_header import add_header
 
 from collections import Counter
 from pathlib import Path
@@ -50,6 +51,7 @@ def emit_init() -> str:
 
 out_dir = Path("src/vulkan_py")
 out_dir.mkdir(exist_ok=True)
+struct_report = {}
 
 (out_dir / "handles.py").write_text(emit_handles(registry))
 (out_dir / "basetypes.py").write_text(emit_basetypes(registry))
@@ -59,8 +61,10 @@ out_dir.mkdir(exist_ok=True)
 (out_dir / "commands.py").write_text(emit_command_pointers(registry))
 (out_dir / "commands_wrp.py").write_text(emit_commands_wrapper(registry))
 (out_dir / "objects.py").write_text(emit_objects(registry))
-struct_report = {}
 (out_dir / "structs_wrp.py").write_text(emit_structs_wrp(registry, struct_report))
+(out_dir / "__init__.py").write_text(emit_init())
+
 print(f"structs_wrp: {struct_report['wrapped']}/{struct_report['total']} structs wrapped, members by kind: {struct_report['kinds']}, "
       f"{len(struct_report['left_raw'])} pointer members left raw")
-(out_dir / "__init__.py").write_text(emit_init())
+
+add_header()

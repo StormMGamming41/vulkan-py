@@ -1,10 +1,11 @@
 
 <!--
-Copyright (C) 2026 StormMGamming41
+Copyright (C) 2026 Gorank Panwar
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
-# 4. Validation Layers and Debug Messages
+
+# 3. Validation Layers and Debug Messages
 
 ## Why validation layers?
 

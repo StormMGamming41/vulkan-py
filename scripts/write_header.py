@@ -1,37 +1,71 @@
+
 from pathlib import Path
 
-HEADER = """
+MD_HEADER = """
 <!--
-Copyright (C) 2026 StormMGamming41
+Copyright (C) 2026 Gorank Panwar
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
 """
 
+PY_HEADER = """
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""
+
+PKG_HEADER = """
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""
+
 EXCLUDE = [
-    "write_header.py",
-    "types.py"
+    Path(__file__).resolve()
 ]
 
-def add_header():
+DIRS = [
+    "codegen",
+    "parsers",
+    "scripts",
+    "src/vulkan_py",
+    "docs"
+]
 
-    files = [file.name for file in Path.cwd().glob("*.md")]
+def add_header(): 
 
-    for file in files:
+    cwd = Path.cwd()
 
-        if file in EXCLUDE:
-            continue
+    for dir in DIRS:
 
-        write_h(file)
+        path = cwd.joinpath(dir)
 
-        print(f"Wrote header to {file}")
+        for file in path.glob("*.py"):
 
-def write_h(file):
+            if file in EXCLUDE:
+                print(f"Skipped self {file.name}")
+                continue
 
-    c = Path(file).read_text("utf-8")
+            if path == Path("src/vulkan_py"):
+                write_h(file, PKG_HEADER)      # Just simply for consistency
+            else:
+                write_h(file, PY_HEADER)
 
-    f_c = HEADER + c
+        for file in path.glob("*.md"):
 
-    Path(file).write_text(f_c, "utf-8")
+            write_h(file, MD_HEADER)
 
-add_header()
+def write_h(file, header):
+
+    c = file.read_text("utf-8")
+
+    if c.startswith(header):
+        print(f"Header already exists in {file.name}")
+        return
+
+    f_c = header + c
+
+    file.write_text(f_c, "utf-8")
+
+    print(f"Header written to {file.name}")

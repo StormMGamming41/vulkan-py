@@ -3,16 +3,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
-from abc import ABC, abstractmethod
-
-class Base_Parser(ABC):
-
-    selection = "types"
-    category = None
-
-    @abstractmethod
-    def parse(self, element, registry):
-        raise NotImplementedError
 from scripts.model import Base_Type, Registry
 from parsers.c_type_parser import C_Type_Parser
 from .base import Base_Parser
