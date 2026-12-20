@@ -1,5 +1,11 @@
+
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
 # resolve.py
-from model import Registry, C_Type, Enums_Group
+
+from scripts.model import Registry, C_Type, Enums_Group
 
 PRIMITIVE_MAP = {
     "void": None,          # special-cased — only valid behind a pointer
@@ -20,6 +26,7 @@ PRIMITIVE_MAP = {
 
 EXTERNAL_VALUE_TYPES = {
     # X11 / Xlib / Xcb
+    "RROutput": "c_ulong",         # Xrandr XID, "unsigned long"
     "VisualID": "c_uint32",
     "Window": "c_ulong",          # Xlib XID, "unsigned long"
     "xcb_visualid_t": "c_uint32",
@@ -33,6 +40,16 @@ EXTERNAL_VALUE_TYPES = {
     "DWORD": "c_uint32",
     "LPCWSTR": "c_wchar_p",
     "SECURITY_ATTRIBUTES": "c_void_p",
+
+    # Vulkan Video std headers (C enums -> int32; only used by value in profile/level members)
+    "StdVideoH264ProfileIdc": "c_int32",
+    "StdVideoH264LevelIdc": "c_int32",
+    "StdVideoH265ProfileIdc": "c_int32",
+    "StdVideoH265LevelIdc": "c_int32",
+    "StdVideoVP9Profile": "c_int32",
+    "StdVideoVP9Level": "c_int32",
+    "StdVideoAV1Profile": "c_int32",
+    "StdVideoAV1Level": "c_int32",
 
     # Fuchsia
     "zx_handle_t": "c_uint32",
@@ -60,6 +77,16 @@ EXTERNAL_VALUE_TYPES = {
     "IOSurfaceRef": "c_void_p",
 }
 
+# enum/bitmask type aliases that the parsers don't record (Bitmask_Parser skips aliases and
+# enum-type entries aren't parsed), but which are used by value in struct members / command params
+TYPE_ALIASES = {
+    "VkLineRasterizationModeEXT": "VkLineRasterizationMode",
+    "VkPipelineStageFlags2KHR": "VkPipelineStageFlags2",
+    "VkAccelerationStructureTypeNV": "VkAccelerationStructureTypeKHR",
+    "VkComponentTypeNV": "VkComponentTypeKHR",
+    "VkScopeNV": "VkScopeKHR",
+}
+
 def resolve_type(name: str, registry: Registry) -> str:
     if name in PRIMITIVE_MAP:
         return PRIMITIVE_MAP[name]
@@ -77,6 +104,8 @@ def resolve_type(name: str, registry: Registry) -> str:
         return name
     if name in registry.function_pointers:
         return name
+    if name in TYPE_ALIASES:
+        return resolve_type(TYPE_ALIASES[name], registry)
     raise ValueError(f"{name} type cannot be resolved as c_type object")
 
 def resolve_c_type(c_type: C_Type, registry: Registry) -> str:

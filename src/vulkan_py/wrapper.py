@@ -1,21 +1,14 @@
 
-# Copyright (C) 2026 StormMGamming41
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-# GNU General Public License for more details.
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 
 import ctypes
 from ctypes import byref, cast, Structure, Union, _SimpleCData
 
 from .commands import *
 from .loader import vkGetInstanceProcAddr, vkGetDeviceProcAddr
+from .node import Node
 
 
 def is_pointer_type(t) -> bool:
@@ -28,10 +21,11 @@ def needs_wrapping(value, expected_type) -> bool:
     return isinstance(value, (Structure, Union, _SimpleCData))
 
 
-class Instance:
+class Instance(Node):
     def __init__(self, handle):
         self._handle = handle
         self._cache = {}
+        self._init_node(None)
 
     def __getattr__(self, name):
         if name in self._cache:
@@ -62,11 +56,15 @@ class Instance:
         self._cache[name] = wrapped
         return wrapped
 
+    def _destroy_self(self):
+        self.vkDestroyInstance(None)
 
-class Device:
-    def __init__(self, handle):
+
+class Device(Node):
+    def __init__(self, handle, parent=None):
         self._handle = handle
         self._cache = {}
+        self._init_node(parent)
 
     def __getattr__(self, name):
         if name in self._cache:
@@ -96,3 +94,8 @@ class Device:
 
         self._cache[name] = wrapped
         return wrapped
+
+    def _destroy_self(self):
+        self.vkDeviceWaitIdle()
+        self.vkDestroyDevice(None)
+

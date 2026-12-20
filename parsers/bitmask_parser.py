@@ -1,5 +1,45 @@
 
-from model import Registry, Bitmask
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
+from abc import ABC, abstractmethod
+
+class Base_Parser(ABC):
+
+    selection = "types"
+    category = None
+
+    @abstractmethod
+    def parse(self, element, registry):
+        raise NotImplementedError
+from scripts.model import Base_Type, Registry
+from parsers.c_type_parser import C_Type_Parser
+from .base import Base_Parser
+
+class Base_Type_Parser(Base_Parser):
+
+    category: str = "basetype"
+
+    def parse(self, element, registry: Registry):
+
+        type_elem = element.find("type")
+
+        if type_elem is None:
+            return
+
+        c_type = C_Type_Parser.from_xml(type_elem)
+        
+        if c_type is None:
+            return
+        
+        basetype = Base_Type(
+            name=element.findtext("name"),
+            type=c_type
+        )
+
+        registry.basetypes[basetype.name] = basetype
+from scripts.model import Registry, Bitmask
 from parsers.c_type_parser import C_Type_Parser
 from .base import Base_Parser
 

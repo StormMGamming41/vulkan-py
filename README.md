@@ -1,3 +1,9 @@
+
+<!--
+Copyright (C) 2026 StormMGamming41
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # vulkan_py
 
 **ctypes-based Python bindings for the Vulkan graphics API — generated straight from Khronos's `vk.xml`.**
@@ -28,27 +34,27 @@ pip install vulkan_py
 ## A taste of it
 
 ```python
-from vulkan_py import *
-from ctypes import pointer, byref
+import vulkan_py as vk
 
-app_info = VkApplicationInfo(
-    pApplicationName=b"My App",
+app_info = vk.VkApplicationInfo(
+    pApplicationName="My App",
     applicationVersion=1,
-    pEngineName=b"No Engine",
+    pEngineName="No Engine",
     engineVersion=1,
-    apiVersion=(1 << 22) | (3 << 22),  # Vulkan 1.3
+    apiVersion=(1 << 22) | (3 << 12),  # Vulkan 1.3
 )
 
-create_info = VkInstanceCreateInfo(pApplicationInfo=pointer(app_info))
+create_info = vk.VkInstanceCreateInfo(pApplicationInfo=app_info)
+raw_instance = vk.vkCreateInstance(create_info, None)
+instance = vk.Instance(raw_instance)
 
-raw_instance = VkInstance()
-vkCreateInstance(byref(create_info), None, byref(raw_instance))
-instance = Instance(raw_instance)  # wrapper used for all further instance-level calls
+# Instance-owned Vulkan objects are closed before the instance itself.
+instance.close()
 ```
 
-*(extension/validation-layer setup omitted here for brevity — the full version is in the docs)*
+The wrapped structures accept Python strings, nested structures, and lists for fields described by their wrapper metadata. Handle wrappers provide managed lifetime tracking, while the command wrappers handle common output allocation and array handling.
 
-Vulkan itself is huge and verbose, and a README isn't the place to walk you through it. The full step-by-step guide — from your first instance all the way to a point-light-lit triangle using dynamic rendering — lives in the repo docs:
+The full step-by-step guide builds a Vulkan 1.3 Hello Triangle application using the wrapper API, dynamic rendering, Synchronization 2, and two frames in flight:
 
 👉 **[Read the full tutorial](docs/get_started.md)**
 
@@ -58,8 +64,22 @@ Vulkan itself is huge and verbose, and a README isn't the place to walk you thro
 
 ## Contributing
 
-Issues and pull requests are welcome over on [GitHub](https://github.com/StormMGamming41/Vulkan-vk-xml-to-py-parser).
+Issues and pull requests are welcome over on [GitHub](https://github.com/Stormblade41/Vulkan-vk-xml-to-py-parser).
 
-## License
+## License and Copyright
 
-GPL
+Vulkan-Py is open-source software licensed under the GNU General Public License v3.0 or later.
+
+Copyright (C) 2026 Gorank Panwar.
+
+You are free to use, study, modify, and redistribute this project under the terms of the GPL.
+
+Redistributed modified versions must comply with the GPL, including preserving applicable copyright notices and identifying modifications.
+
+Please respect the original authorship of this project.
+
+See:
+- [LICENSE](LICENSE)
+- [COPYRIGHT](COPYRIGHT)
+- [TRADEMARKS](TRADEMARKS.md)
+- [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)

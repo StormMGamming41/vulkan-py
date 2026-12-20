@@ -1,3 +1,8 @@
+
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
 from ctypes import *
 
 class VkInstance(c_void_p):
@@ -142,6 +147,9 @@ class VkDataGraphPipelineSessionARM(c_uint64):
     pass
 
 class VkShaderInstrumentationARM(c_uint64):
+    pass
+
+class VkGpaSessionAMD(c_uint64):
     pass
 
 class VkDisplayKHR(c_uint64):

@@ -1,7 +1,11 @@
 
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
 import xml.etree.ElementTree as ET
 # import debug
-from model import Registry
+from scripts.model import Registry
 from parsers.handle_parser import Handle_Parser
 from parsers.basetype_parser import Base_Type_Parser
 from parsers.bitmask_parser import Bitmask_Parser

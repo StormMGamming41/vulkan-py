@@ -1,3 +1,8 @@
+
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
 from ctypes import *
 
 VkSampleMask = c_uint32

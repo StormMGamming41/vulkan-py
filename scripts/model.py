@@ -1,4 +1,8 @@
 
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
 from dataclasses import dataclass, field
 
 @dataclass(slots=True)
@@ -87,6 +91,7 @@ class Command:
     return_type: C_Type | None = None
     params: list[Member] = field(default_factory=list)
     alias: str | None = None
+    success_codes: list[str] = field(default_factory=list)
 
 @dataclass
 class Registry:

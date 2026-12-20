@@ -1,3 +1,8 @@
+
+# Copyright (C) 2026 Gorank Panwar
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+
 from ctypes import *
 from .enums import *
 from .handles import *
@@ -22,9 +27,9 @@ class VkClearRect(Structure):
     pass
 class VkComponentMapping(Structure):
     pass
-class VkPhysicalDeviceLimits(Structure):
-    pass
 class VkPhysicalDeviceSparseProperties(Structure):
+    pass
+class VkPhysicalDeviceLimits(Structure):
     pass
 class VkPhysicalDeviceProperties(Structure):
     pass
@@ -139,6 +144,16 @@ class VkImageCreateInfo(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO
+class VkImageCreateFlags2CreateInfoKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR
+class VkImageUsageFlags2CreateInfoKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR
 class VkSubresourceLayout(Structure):
     pass
 class VkImageViewCreateInfo(Structure):
@@ -714,6 +729,11 @@ class VkPhysicalDevicePrivateDataFeatures(Structure):
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES
 class VkPhysicalDevicePrivateDataFeaturesEXT(Structure):
     pass
+class VkPhysicalDevicePrivateDataBaseHandleFeaturesNV(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV
 class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -1492,6 +1512,16 @@ class VkHdrVividDynamicMetadataHUAWEI(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_HDR_VIVID_DYNAMIC_METADATA_HUAWEI
+class VkHdrSmpteSt209450GOOGLE(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE
+class VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE
 class VkDisplayNativeHdrSurfaceCapabilitiesAMD(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -1618,6 +1648,16 @@ class VkSharedPresentSurfaceCapabilitiesKHR(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR
+class VkSwapchainFlagsSurfaceCapabilitiesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT
+class VkSharedPresentSurfaceCapabilities2KHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR
 class VkPhysicalDevice16BitStorageFeatures(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -1712,6 +1752,11 @@ class VkImageViewUsageCreateInfo(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO
+class VkImageViewUsage2CreateInfoKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR
 class VkImageViewSlicedCreateInfoEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -2022,6 +2067,16 @@ class VkPhysicalDeviceMaintenance10FeaturesKHR(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR
+class VkPhysicalDeviceMaintenance12PropertiesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR
+class VkPhysicalDeviceMaintenance12FeaturesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR
 class VkQueueFamilyOwnershipTransferPropertiesKHR(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -2097,6 +2152,11 @@ class VkShaderResourceUsageAMD(Structure):
     pass
 class VkShaderStatisticsInfoAMD(Structure):
     pass
+class VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM
 class VkDeviceQueueGlobalPriorityCreateInfo(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -2768,6 +2828,11 @@ class VkImageStencilUsageCreateInfo(Structure):
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_CREATE_INFO
 class VkImageStencilUsageCreateInfoEXT(Structure):
     pass
+class VkImageStencilUsage2CreateInfoKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR
 class VkDeviceMemoryOverallocationCreateInfoAMD(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -2968,6 +3033,16 @@ class VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT
+class VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV
+class VkYcbcrImageMipmapsImageFormatPropertiesNV(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV
 class VkImageViewHandleInfoNVX(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -3371,6 +3446,45 @@ class VkPhysicalDeviceCoherentMemoryFeaturesAMD(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD
+class VkGpaPerfBlockPropertiesAMD(Structure):
+    pass
+class VkPhysicalDeviceGpaFeaturesAMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_FEATURES_AMD
+class VkPhysicalDeviceGpaPropertiesAMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_AMD
+class VkPhysicalDeviceGpaProperties2AMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD
+class VkGpaPerfCounterAMD(Structure):
+    pass
+class VkGpaSampleBeginInfoAMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_GPA_SAMPLE_BEGIN_INFO_AMD
+class VkGpaDeviceClockModeInfoAMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_GPA_DEVICE_CLOCK_MODE_INFO_AMD
+class VkGpaDeviceGetClockInfoAMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD
+class VkGpaSessionCreateInfoAMD(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_GPA_SESSION_CREATE_INFO_AMD
 class VkFaultData(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -3537,6 +3651,11 @@ class VkPhysicalDeviceExtendedDynamicState3PropertiesEXT(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT
+class VkPhysicalDeviceExtendedFlagsFeaturesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR
 class VkColorBlendEquationEXT(Structure):
     pass
 class VkColorBlendAdvancedEXT(Structure):
@@ -3647,16 +3766,6 @@ class VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR
-class VkPhysicalDevicePortabilitySubsetFeaturesKHR(Structure):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        if 'sType' not in kwargs:
-            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR
-class VkPhysicalDevicePortabilitySubsetPropertiesKHR(Structure):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        if 'sType' not in kwargs:
-            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR
 class VkPhysicalDevice4444FormatsFeaturesEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -4228,6 +4337,11 @@ class VkMultisampledRenderToSingleSampledInfoEXT(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT
+class VkPhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT
 class VkPhysicalDevicePipelineProtectedAccessFeatures(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -4575,6 +4689,21 @@ class VkVideoEncodeCapabilitiesKHR(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR
+class VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR
+class VkVideoEncodeFeedback2CapabilitiesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR
+class VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR
 class VkVideoEncodeH264CapabilitiesKHR(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5075,6 +5204,11 @@ class VkFormatProperties3(Structure):
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_3
 class VkFormatProperties3KHR(Structure):
     pass
+class VkFormatProperties4KHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR
 class VkDrmFormatModifierPropertiesList2EXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5218,6 +5352,16 @@ class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM
+class VkTensorExplicitTilingFormatPropertiesARM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM
+class VkTensorRollingBackingCreateInfoARM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_TENSOR_ROLLING_BACKING_CREATE_INFO_ARM
 class VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5330,6 +5474,11 @@ class VkMicromapBuildInfoEXT(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_MICROMAP_BUILD_INFO_EXT
+class VkAccelerationStructureGeometryMicromapDataKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR
 class VkMicromapCreateInfoEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5360,20 +5509,39 @@ class VkMicromapBuildSizesInfoEXT(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_MICROMAP_BUILD_SIZES_INFO_EXT
+class VkMicromapUsageKHR(Structure):
+    pass
 class VkMicromapUsageEXT(Structure):
+    pass
+class VkMicromapTriangleKHR(Structure):
     pass
 class VkMicromapTriangleEXT(Structure):
     pass
+class VkPhysicalDeviceOpacityMicromapFeaturesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR
 class VkPhysicalDeviceOpacityMicromapFeaturesEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT
+class VkPhysicalDeviceOpacityMicromapPropertiesKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR
 class VkPhysicalDeviceOpacityMicromapPropertiesEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT
+class VkAccelerationStructureTrianglesOpacityMicromapKHR(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR
 class VkAccelerationStructureTrianglesOpacityMicromapEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5409,6 +5577,11 @@ class VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD
+class VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT
 class VkExternalMemoryAcquireUnmodifiedEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5505,6 +5678,16 @@ class VkImageViewSampleWeightCreateInfoQCOM(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM
+class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM
+class VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM
 class VkPhysicalDeviceImageProcessingFeaturesQCOM(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5655,10 +5838,12 @@ class VkPhysicalDeviceFaultPropertiesKHR(Structure):
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_PROPERTIES_KHR
 class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT(Structure):
+    pass
+class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
-            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR
 class VkDepthBiasInfoEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -5927,6 +6112,16 @@ class VkCooperativeMatrixPropertiesKHR(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_KHR
+class VkPhysicalDeviceCooperativeMatrixInfo2EXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT
+class VkCooperativeMatrixProperties2EXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT
 class VkPhysicalDeviceCooperativeMatrixPropertiesKHR(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -6091,6 +6286,11 @@ class VkSamplerBlockMatchWindowCreateInfoQCOM(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM
+class VkPhysicalDeviceImageProcessing3FeaturesQCOM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM
 class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -6367,11 +6567,21 @@ class VkCooperativeMatrixFlexibleDimensionsPropertiesNV(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV
+class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV
 class VkPhysicalDeviceHdrVividFeaturesHUAWEI(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI
+class VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE
 class VkPhysicalDeviceVertexAttributeRobustnessFeaturesEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -6397,21 +6607,32 @@ class VkPhysicalDeviceCooperativeVectorFeaturesNV(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV
+class VkPhysicalDeviceCooperativeVectorFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT
+class VkCooperativeVectorPropertiesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT
 class VkCooperativeVectorPropertiesNV(Structure):
+    pass
+class VkPhysicalDeviceCooperativeVectorPropertiesEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
-            self.sType = VkStructureType.VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT
 class VkPhysicalDeviceCooperativeVectorPropertiesNV(Structure):
+    pass
+class VkConvertCooperativeVectorMatrixInfoEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
-            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT
 class VkConvertCooperativeVectorMatrixInfoNV(Structure):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        if 'sType' not in kwargs:
-            self.sType = VkStructureType.VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV
+    pass
 class VkPhysicalDeviceTileShadingFeaturesQCOM(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -6995,6 +7216,16 @@ class VkSubsampledImageFormatPropertiesEXT(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT
+class VkPhysicalDeviceShaderSplitBarrierFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT
+class VkPhysicalDeviceShaderSplitBarrierPropertiesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT
 class VkPhysicalDeviceDescriptorHeapFeaturesEXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -7074,6 +7305,11 @@ class VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR
+class VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT
 class VkConditionalRenderingBeginInfo2EXT(Structure):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -7186,6 +7422,61 @@ class VkDataGraphPipelineOpticalFlowDispatchInfoARM(Structure):
         super().__init__(*args, **kwargs)
         if 'sType' not in kwargs:
             self.sType = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM
+class VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX
+class VkPhysicalDeviceImageTilingControlFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT
+class VkImageTilingControlCreateInfoEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT
+class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT
+class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT
+class VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE
+class VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE
+class VkBufferDeviceAddressAlignmentAllocateInfoVALVE(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE
+class VkPhysicalDeviceInfoPropertiesINTEL(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL
+class VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM
+class VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(Structure):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if 'sType' not in kwargs:
+            self.sType = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT
 
 PFN_vkInternalAllocationNotification = CFUNCTYPE(None, c_void_p, c_size_t, c_int32, c_int32)
 PFN_vkInternalFreeNotification = CFUNCTYPE(None, c_void_p, c_size_t, c_int32, c_int32)
@@ -7256,6 +7547,14 @@ VkComponentMapping._fields_ = [
     ("g", c_int32),
     ("b", c_int32),
     ("a", c_int32),
+]
+
+VkPhysicalDeviceSparseProperties._fields_ = [
+    ("residencyStandard2DBlockShape", c_uint32),
+    ("residencyStandard2DMultisampleBlockShape", c_uint32),
+    ("residencyStandard3DBlockShape", c_uint32),
+    ("residencyAlignedMipSize", c_uint32),
+    ("residencyNonResidentStrict", c_uint32),
 ]
 
 VkPhysicalDeviceLimits._fields_ = [
@@ -7365,14 +7664,6 @@ VkPhysicalDeviceLimits._fields_ = [
     ("optimalBufferCopyOffsetAlignment", c_uint64),
     ("optimalBufferCopyRowPitchAlignment", c_uint64),
     ("nonCoherentAtomSize", c_uint64),
-]
-
-VkPhysicalDeviceSparseProperties._fields_ = [
-    ("residencyStandard2DBlockShape", c_uint32),
-    ("residencyStandard2DMultisampleBlockShape", c_uint32),
-    ("residencyStandard3DBlockShape", c_uint32),
-    ("residencyAlignedMipSize", c_uint32),
-    ("residencyNonResidentStrict", c_uint32),
 ]
 
 VkPhysicalDeviceProperties._fields_ = [
@@ -7660,6 +7951,18 @@ VkImageCreateInfo._fields_ = [
     ("queueFamilyIndexCount", c_uint32),
     ("pQueueFamilyIndices", POINTER(c_uint32)),
     ("initialLayout", c_int32),
+]
+
+VkImageCreateFlags2CreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint64),
+]
+
+VkImageUsageFlags2CreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("usage", c_uint64),
 ]
 
 VkSubresourceLayout._fields_ = [
@@ -8909,6 +9212,12 @@ VkPhysicalDevicePrivateDataFeatures._fields_ = [
 ]
 
 VkPhysicalDevicePrivateDataFeaturesEXT._fields_ = [
+]
+
+VkPhysicalDevicePrivateDataBaseHandleFeaturesNV._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("privateDataBaseHandle", c_uint32),
 ]
 
 VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV._fields_ = [
@@ -10222,6 +10531,20 @@ VkHdrVividDynamicMetadataHUAWEI._fields_ = [
     ("pDynamicMetadata", c_void_p),
 ]
 
+VkHdrSmpteSt209450GOOGLE._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("metadataSize", c_size_t),
+    ("pMetadata", c_void_p),
+    ("powerPreference", c_int32),
+]
+
+VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("hdrSmpteSt209450Supported", c_uint32),
+]
+
 VkDisplayNativeHdrSurfaceCapabilitiesAMD._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -10408,6 +10731,18 @@ VkSharedPresentSurfaceCapabilitiesKHR._fields_ = [
     ("sharedPresentSupportedUsageFlags", c_uint32),
 ]
 
+VkSwapchainFlagsSurfaceCapabilitiesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("swapchainSupportedFlags", c_uint32),
+]
+
+VkSharedPresentSurfaceCapabilities2KHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("sharedPresentSupportedUsageFlags", c_uint64),
+]
+
 VkPhysicalDevice16BitStorageFeatures._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -10535,6 +10870,12 @@ VkImageViewUsageCreateInfo._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("usage", c_uint32),
+]
+
+VkImageViewUsage2CreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("usage", c_uint64),
 ]
 
 VkImageViewSlicedCreateInfoEXT._fields_ = [
@@ -10998,6 +11339,18 @@ VkPhysicalDeviceMaintenance10FeaturesKHR._fields_ = [
     ("maintenance10", c_uint32),
 ]
 
+VkPhysicalDeviceMaintenance12PropertiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxInputAttachmentIndex", c_uint32),
+]
+
+VkPhysicalDeviceMaintenance12FeaturesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maintenance12", c_uint32),
+]
+
 VkQueueFamilyOwnershipTransferPropertiesKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -11131,6 +11484,12 @@ VkShaderStatisticsInfoAMD._fields_ = [
     ("numAvailableVgprs", c_uint32),
     ("numAvailableSgprs", c_uint32),
     ("computeWorkGroupSize", (c_uint32 * 3)),
+]
+
+VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("elapsedTimerQuery", c_uint32),
 ]
 
 VkDeviceQueueGlobalPriorityCreateInfo._fields_ = [
@@ -12158,6 +12517,16 @@ VkGeometryNV._fields_ = [
     ("flags", c_uint32),
 ]
 
+VkAccelerationStructureInfoNV._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("type", c_int32),
+    ("flags", c_uint32),
+    ("instanceCount", c_uint32),
+    ("geometryCount", c_uint32),
+    ("pGeometries", POINTER(VkGeometryNV)),
+]
+
 VkAccelerationStructureCreateInfoNV._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -12341,6 +12710,12 @@ VkImageStencilUsageCreateInfo._fields_ = [
 ]
 
 VkImageStencilUsageCreateInfoEXT._fields_ = [
+]
+
+VkImageStencilUsage2CreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stencilUsage", c_uint64),
 ]
 
 VkDeviceMemoryOverallocationCreateInfoAMD._fields_ = [
@@ -12604,10 +12979,37 @@ VkPhysicalDeviceCooperativeMatrixPropertiesNV._fields_ = [
     ("cooperativeMatrixSupportedStages", c_uint32),
 ]
 
+VkCooperativeMatrixPropertiesNV._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("MSize", c_uint32),
+    ("NSize", c_uint32),
+    ("KSize", c_uint32),
+    ("AType", c_int32),
+    ("BType", c_int32),
+    ("CType", c_int32),
+    ("DType", c_int32),
+    ("scope", c_int32),
+]
+
 VkPhysicalDeviceYcbcrImageArraysFeaturesEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("ycbcrImageArrays", c_uint32),
+]
+
+VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("ycbcrImageMipmaps", c_uint32),
+]
+
+VkYcbcrImageMipmapsImageFormatPropertiesNV._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("multiLevelViews", c_uint32),
+    ("multiLevelYcbcrConversion", c_uint32),
+    ("preciseLevelDimensions", c_uint32),
 ]
 
 VkImageViewHandleInfoNVX._fields_ = [
@@ -13411,6 +13813,89 @@ VkPhysicalDeviceCoherentMemoryFeaturesAMD._fields_ = [
     ("deviceCoherentMemory", c_uint32),
 ]
 
+VkGpaPerfBlockPropertiesAMD._fields_ = [
+    ("blockType", c_int32),
+    ("flags", c_uint32),
+    ("instanceCount", c_uint32),
+    ("maxEventID", c_uint32),
+    ("maxGlobalOnlyCounters", c_uint32),
+    ("maxGlobalSharedCounters", c_uint32),
+    ("maxStreamingCounters", c_uint32),
+]
+
+VkPhysicalDeviceGpaFeaturesAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("perfCounters", c_uint32),
+    ("streamingPerfCounters", c_uint32),
+    ("sqThreadTracing", c_uint32),
+    ("clockModes", c_uint32),
+]
+
+VkPhysicalDeviceGpaPropertiesAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxSqttSeBufferSize", c_uint64),
+    ("shaderEngineCount", c_uint32),
+    ("perfBlockCount", c_uint32),
+    ("pPerfBlocks", POINTER(VkGpaPerfBlockPropertiesAMD)),
+]
+
+VkPhysicalDeviceGpaProperties2AMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("revisionId", c_uint32),
+]
+
+VkGpaPerfCounterAMD._fields_ = [
+    ("blockType", c_int32),
+    ("blockInstance", c_uint32),
+    ("eventID", c_uint32),
+]
+
+VkGpaSampleBeginInfoAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("sampleType", c_int32),
+    ("sampleInternalOperations", c_uint32),
+    ("cacheFlushOnCounterCollection", c_uint32),
+    ("sqShaderMaskEnable", c_uint32),
+    ("sqShaderMask", c_uint32),
+    ("perfCounterCount", c_uint32),
+    ("pPerfCounters", POINTER(VkGpaPerfCounterAMD)),
+    ("streamingPerfTraceSampleInterval", c_uint32),
+    ("perfCounterDeviceMemoryLimit", c_uint64),
+    ("sqThreadTraceEnable", c_uint32),
+    ("sqThreadTraceSuppressInstructionTokens", c_uint32),
+    ("sqThreadTraceDeviceMemoryLimit", c_uint64),
+    ("timingPreSample", c_uint32),
+    ("timingPostSample", c_uint32),
+]
+
+VkGpaDeviceClockModeInfoAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("clockMode", c_int32),
+    ("memoryClockRatioToPeak", c_float),
+    ("engineClockRatioToPeak", c_float),
+]
+
+VkGpaDeviceGetClockInfoAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("memoryClockRatioToPeak", c_float),
+    ("engineClockRatioToPeak", c_float),
+    ("memoryClockFrequency", c_uint32),
+    ("engineClockFrequency", c_uint32),
+]
+
+VkGpaSessionCreateInfoAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("secondaryCopySource", VkGpaSessionAMD),
+]
+
 VkFaultData._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -13740,6 +14225,12 @@ VkPhysicalDeviceExtendedDynamicState3PropertiesEXT._fields_ = [
     ("dynamicPrimitiveTopologyUnrestricted", c_uint32),
 ]
 
+VkPhysicalDeviceExtendedFlagsFeaturesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("extendedFlags", c_uint32),
+]
+
 VkColorBlendEquationEXT._fields_ = [
     ("srcColorBlendFactor", c_int32),
     ("dstColorBlendFactor", c_int32),
@@ -13923,32 +14414,6 @@ VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR._fields_ = [
     ("workgroupMemoryExplicitLayoutScalarBlockLayout", c_uint32),
     ("workgroupMemoryExplicitLayout8BitAccess", c_uint32),
     ("workgroupMemoryExplicitLayout16BitAccess", c_uint32),
-]
-
-VkPhysicalDevicePortabilitySubsetFeaturesKHR._fields_ = [
-    ("sType", c_int32),
-    ("pNext", c_void_p),
-    ("constantAlphaColorBlendFactors", c_uint32),
-    ("events", c_uint32),
-    ("imageViewFormatReinterpretation", c_uint32),
-    ("imageViewFormatSwizzle", c_uint32),
-    ("imageView2DOn3DImage", c_uint32),
-    ("multisampleArrayImage", c_uint32),
-    ("mutableComparisonSamplers", c_uint32),
-    ("pointPolygons", c_uint32),
-    ("samplerMipLodBias", c_uint32),
-    ("separateStencilMaskRef", c_uint32),
-    ("shaderSampleRateInterpolationFunctions", c_uint32),
-    ("tessellationIsolines", c_uint32),
-    ("tessellationPointMode", c_uint32),
-    ("triangleFans", c_uint32),
-    ("vertexAttributeAccessBeyondStride", c_uint32),
-]
-
-VkPhysicalDevicePortabilitySubsetPropertiesKHR._fields_ = [
-    ("sType", c_int32),
-    ("pNext", c_void_p),
-    ("minVertexInputBindingStrideAlignment", c_uint32),
 ]
 
 VkPhysicalDevice4444FormatsFeaturesEXT._fields_ = [
@@ -14950,6 +15415,12 @@ VkMultisampledRenderToSingleSampledInfoEXT._fields_ = [
     ("rasterizationSamples", c_int32),
 ]
 
+VkPhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("multisampledRenderToSwapchain", c_uint32),
+]
+
 VkPhysicalDevicePipelineProtectedAccessFeatures._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -15140,6 +15611,20 @@ VkVideoInlineQueryInfoKHR._fields_ = [
     ("queryCount", c_uint32),
 ]
 
+VkVideoDecodeH264ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+    ("pictureLayout", c_int32),
+]
+
+VkVideoDecodeH264CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevelIdc", c_int32),
+    ("fieldOffsetGranularity", VkOffset2D),
+]
+
 VkVideoDecodeH264SessionParametersAddInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -15176,6 +15661,18 @@ VkVideoDecodeH264DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("pStdReferenceInfo", POINTER(c_void_p)),
+]
+
+VkVideoDecodeH265ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+]
+
+VkVideoDecodeH265CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevelIdc", c_int32),
 ]
 
 VkVideoDecodeH265SessionParametersAddInfoKHR._fields_ = [
@@ -15226,6 +15723,18 @@ VkPhysicalDeviceVideoDecodeVP9FeaturesKHR._fields_ = [
     ("videoDecodeVP9", c_uint32),
 ]
 
+VkVideoDecodeVP9ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfile", c_int32),
+]
+
+VkVideoDecodeVP9CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevel", c_int32),
+]
+
 VkVideoDecodeVP9PictureInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -15234,6 +15743,19 @@ VkVideoDecodeVP9PictureInfoKHR._fields_ = [
     ("uncompressedHeaderOffset", c_uint32),
     ("compressedHeaderOffset", c_uint32),
     ("tilesOffset", c_uint32),
+]
+
+VkVideoDecodeAV1ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfile", c_int32),
+    ("filmGrainSupport", c_uint32),
+]
+
+VkVideoDecodeAV1CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxLevel", c_int32),
 ]
 
 VkVideoDecodeAV1SessionParametersCreateInfoKHR._fields_ = [
@@ -15426,6 +15948,44 @@ VkVideoEncodeCapabilitiesKHR._fields_ = [
     ("supportedEncodeFeedbackFlags", c_uint32),
 ]
 
+VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("videoEncodeFeedback2", c_uint32),
+]
+
+VkVideoEncodeFeedback2CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxPerPartitionFeedbackEntries", c_uint32),
+    ("supportedPerPartitionEncodeFeedbackFlags", c_uint32),
+]
+
+VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxPerPartitionFeedbackEntries", c_uint32),
+    ("perPartitionEncodeFeedbackFlags", c_uint32),
+]
+
+VkVideoEncodeH264CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxLevelIdc", c_int32),
+    ("maxSliceCount", c_uint32),
+    ("maxPPictureL0ReferenceCount", c_uint32),
+    ("maxBPictureL0ReferenceCount", c_uint32),
+    ("maxL1ReferenceCount", c_uint32),
+    ("maxTemporalLayerCount", c_uint32),
+    ("expectDyadicTemporalLayerPattern", c_uint32),
+    ("minQp", c_int32),
+    ("maxQp", c_int32),
+    ("prefersGopRemainingFrames", c_uint32),
+    ("requiresGopRemainingFrames", c_uint32),
+    ("stdSyntaxFlags", c_uint32),
+]
+
 VkVideoEncodeH264QpKHR._fields_ = [
     ("qpI", c_int32),
     ("qpP", c_int32),
@@ -15444,6 +16004,13 @@ VkVideoEncodeH264QualityLevelPropertiesKHR._fields_ = [
     ("preferredMaxL0ReferenceCount", c_uint32),
     ("preferredMaxL1ReferenceCount", c_uint32),
     ("preferredStdEntropyCodingModeFlag", c_uint32),
+]
+
+VkVideoEncodeH264SessionCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("useMaxLevelIdc", c_uint32),
+    ("maxLevelIdc", c_int32),
 ]
 
 VkVideoEncodeH264SessionParametersAddInfoKHR._fields_ = [
@@ -15494,6 +16061,12 @@ VkVideoEncodeH264PictureInfoKHR._fields_ = [
     ("generatePrefixNalu", c_uint32),
 ]
 
+VkVideoEncodeH264ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+]
+
 VkVideoEncodeH264NaluSliceInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -15537,6 +16110,27 @@ VkVideoEncodeH264RateControlLayerInfoKHR._fields_ = [
     ("maxFrameSize", VkVideoEncodeH264FrameSizeKHR),
 ]
 
+VkVideoEncodeH265CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxLevelIdc", c_int32),
+    ("maxSliceSegmentCount", c_uint32),
+    ("maxTiles", VkExtent2D),
+    ("ctbSizes", c_uint32),
+    ("transformBlockSizes", c_uint32),
+    ("maxPPictureL0ReferenceCount", c_uint32),
+    ("maxBPictureL0ReferenceCount", c_uint32),
+    ("maxL1ReferenceCount", c_uint32),
+    ("maxSubLayerCount", c_uint32),
+    ("expectDyadicTemporalSubLayerPattern", c_uint32),
+    ("minQp", c_int32),
+    ("maxQp", c_int32),
+    ("prefersGopRemainingFrames", c_uint32),
+    ("requiresGopRemainingFrames", c_uint32),
+    ("stdSyntaxFlags", c_uint32),
+]
+
 VkVideoEncodeH265QpKHR._fields_ = [
     ("qpI", c_int32),
     ("qpP", c_int32),
@@ -15554,6 +16148,13 @@ VkVideoEncodeH265QualityLevelPropertiesKHR._fields_ = [
     ("preferredConstantQp", VkVideoEncodeH265QpKHR),
     ("preferredMaxL0ReferenceCount", c_uint32),
     ("preferredMaxL1ReferenceCount", c_uint32),
+]
+
+VkVideoEncodeH265SessionCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("useMaxLevelIdc", c_uint32),
+    ("maxLevelIdc", c_int32),
 ]
 
 VkVideoEncodeH265SessionParametersAddInfoKHR._fields_ = [
@@ -15646,10 +16247,45 @@ VkVideoEncodeH265RateControlLayerInfoKHR._fields_ = [
     ("maxFrameSize", VkVideoEncodeH265FrameSizeKHR),
 ]
 
+VkVideoEncodeH265ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfileIdc", c_int32),
+]
+
 VkVideoEncodeH265DpbSlotInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("pStdReferenceInfo", POINTER(c_void_p)),
+]
+
+VkVideoEncodeAV1CapabilitiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("flags", c_uint32),
+    ("maxLevel", c_int32),
+    ("codedPictureAlignment", VkExtent2D),
+    ("maxTiles", VkExtent2D),
+    ("minTileSize", VkExtent2D),
+    ("maxTileSize", VkExtent2D),
+    ("superblockSizes", c_uint32),
+    ("maxSingleReferenceCount", c_uint32),
+    ("singleReferenceNameMask", c_uint32),
+    ("maxUnidirectionalCompoundReferenceCount", c_uint32),
+    ("maxUnidirectionalCompoundGroup1ReferenceCount", c_uint32),
+    ("unidirectionalCompoundReferenceNameMask", c_uint32),
+    ("maxBidirectionalCompoundReferenceCount", c_uint32),
+    ("maxBidirectionalCompoundGroup1ReferenceCount", c_uint32),
+    ("maxBidirectionalCompoundGroup2ReferenceCount", c_uint32),
+    ("bidirectionalCompoundReferenceNameMask", c_uint32),
+    ("maxTemporalLayerCount", c_uint32),
+    ("maxSpatialLayerCount", c_uint32),
+    ("maxOperatingPoints", c_uint32),
+    ("minQIndex", c_uint32),
+    ("maxQIndex", c_uint32),
+    ("prefersGopRemainingFrames", c_uint32),
+    ("requiresGopRemainingFrames", c_uint32),
+    ("stdSyntaxFlags", c_uint32),
 ]
 
 VkVideoEncodeAV1QIndexKHR._fields_ = [
@@ -15684,6 +16320,13 @@ VkPhysicalDeviceVideoEncodeAV1FeaturesKHR._fields_ = [
     ("videoEncodeAV1", c_uint32),
 ]
 
+VkVideoEncodeAV1SessionCreateInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("useMaxLevel", c_uint32),
+    ("maxLevel", c_int32),
+]
+
 VkVideoEncodeAV1SessionParametersCreateInfoKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -15709,6 +16352,12 @@ VkVideoEncodeAV1PictureInfoKHR._fields_ = [
     ("referenceNameSlotIndices", (c_int32 * VK_MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)),
     ("primaryReferenceCdfOnly", c_uint32),
     ("generateObuExtensionHeader", c_uint32),
+]
+
+VkVideoEncodeAV1ProfileInfoKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stdProfile", c_int32),
 ]
 
 VkVideoEncodeAV1RateControlInfoKHR._fields_ = [
@@ -16294,6 +16943,14 @@ VkFormatProperties3._fields_ = [
 VkFormatProperties3KHR._fields_ = [
 ]
 
+VkFormatProperties4KHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("linearTilingFeatures", c_uint64),
+    ("optimalTilingFeatures", c_uint64),
+    ("bufferFeatures", c_uint64),
+]
+
 VkDrmFormatModifierPropertiesList2EXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -16518,6 +17175,22 @@ VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM._fields_ = [
     ("mode", c_int32),
 ]
 
+VkTensorExplicitTilingFormatPropertiesARM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("brick16TilingTensorFeatures", c_uint64),
+    ("brick8TilingTensorFeatures", c_uint64),
+    ("brick4TilingTensorFeatures", c_uint64),
+    ("blockUTilingTensorFeatures", c_uint64),
+    ("blockU64kTilingTensorFeatures", c_uint64),
+]
+
+VkTensorRollingBackingCreateInfoARM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("wraps", (c_uint32 * VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM)),
+]
+
 VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -16679,6 +17352,17 @@ VkMicromapBuildInfoEXT._fields_ = [
     ("triangleArrayStride", c_uint64),
 ]
 
+VkAccelerationStructureGeometryMicromapDataKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("usageCountsCount", c_uint32),
+    ("pUsageCounts", POINTER(VkMicromapUsageKHR)),
+    ("ppUsageCounts", POINTER(POINTER(VkMicromapUsageKHR))),
+    ("data", c_uint64),
+    ("triangleArray", c_uint64),
+    ("triangleArrayStride", c_uint64),
+]
+
 VkMicromapCreateInfoEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -16728,16 +17412,31 @@ VkMicromapBuildSizesInfoEXT._fields_ = [
     ("discardable", c_uint32),
 ]
 
+VkMicromapUsageKHR._fields_ = [
+    ("count", c_uint32),
+    ("subdivisionLevel", c_uint32),
+    ("format", c_int32),
+]
+
 VkMicromapUsageEXT._fields_ = [
     ("count", c_uint32),
     ("subdivisionLevel", c_uint32),
     ("format", c_uint32),
 ]
 
-VkMicromapTriangleEXT._fields_ = [
+VkMicromapTriangleKHR._fields_ = [
     ("dataOffset", c_uint32),
     ("subdivisionLevel", c_uint16),
     ("format", c_uint16),
+]
+
+VkMicromapTriangleEXT._fields_ = [
+]
+
+VkPhysicalDeviceOpacityMicromapFeaturesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("micromap", c_uint32),
 ]
 
 VkPhysicalDeviceOpacityMicromapFeaturesEXT._fields_ = [
@@ -16748,11 +17447,30 @@ VkPhysicalDeviceOpacityMicromapFeaturesEXT._fields_ = [
     ("micromapHostCommands", c_uint32),
 ]
 
+VkPhysicalDeviceOpacityMicromapPropertiesKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxOpacity2StateSubdivisionLevel", c_uint32),
+    ("maxOpacity4StateSubdivisionLevel", c_uint32),
+    ("maxOpacityLossy4StateSubdivisionLevel", c_uint32),
+    ("maxMicromapTriangles", c_uint64),
+]
+
 VkPhysicalDeviceOpacityMicromapPropertiesEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("maxOpacity2StateSubdivisionLevel", c_uint32),
     ("maxOpacity4StateSubdivisionLevel", c_uint32),
+]
+
+VkAccelerationStructureTrianglesOpacityMicromapKHR._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("indexType", c_int32),
+    ("indexBuffer", c_uint64),
+    ("indexStride", c_uint64),
+    ("baseTriangle", c_uint32),
+    ("micromap", VkAccelerationStructureKHR),
 ]
 
 VkAccelerationStructureTrianglesOpacityMicromapEXT._fields_ = [
@@ -16814,6 +17532,12 @@ VkPhysicalDevicePipelinePropertiesFeaturesEXT._fields_ = [
 ]
 
 VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("shaderEarlyAndLateFragmentTests", c_uint32),
+]
+
+VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("shaderEarlyAndLateFragmentTests", c_uint32),
@@ -16951,6 +17675,18 @@ VkImageViewSampleWeightCreateInfoQCOM._fields_ = [
     ("filterCenter", VkOffset2D),
     ("filterSize", VkExtent2D),
     ("numPhases", c_uint32),
+]
+
+VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("shaderMultipleWaitQueues", c_uint32),
+]
+
+VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxShaderWaitQueues", c_uint32),
 ]
 
 VkPhysicalDeviceImageProcessingFeaturesQCOM._fields_ = [
@@ -17204,6 +17940,9 @@ VkPhysicalDeviceFaultPropertiesKHR._fields_ = [
 ]
 
 VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT._fields_ = [
+]
+
+VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("pipelineLibraryGroupHandles", c_uint32),
@@ -17626,6 +18365,27 @@ VkCooperativeMatrixPropertiesKHR._fields_ = [
     ("scope", c_int32),
 ]
 
+VkPhysicalDeviceCooperativeMatrixInfo2EXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("scope", c_int32),
+    ("invocations", c_uint32),
+    ("subgroupSize", c_uint32),
+    ("flags", c_uint32),
+]
+
+VkCooperativeMatrixProperties2EXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("MGranularity", c_uint32),
+    ("NGranularity", c_uint32),
+    ("KGranularity", c_uint32),
+    ("AType", c_int32),
+    ("BType", c_int32),
+    ("CType", c_int32),
+    ("ResultType", c_int32),
+]
+
 VkPhysicalDeviceCooperativeMatrixPropertiesKHR._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -17879,6 +18639,14 @@ VkSamplerBlockMatchWindowCreateInfoQCOM._fields_ = [
     ("pNext", c_void_p),
     ("windowExtent", VkExtent2D),
     ("windowCompareMode", c_int32),
+]
+
+VkPhysicalDeviceImageProcessing3FeaturesQCOM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("imageGatherLinear", c_uint32),
+    ("imageGatherExtendedModes", c_uint32),
+    ("blockMatchExtendedClampToEdge", c_uint32),
 ]
 
 VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV._fields_ = [
@@ -18275,10 +19043,22 @@ VkCooperativeMatrixFlexibleDimensionsPropertiesNV._fields_ = [
     ("workgroupInvocations", c_uint32),
 ]
 
+VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("cooperativeMatrixDecodeVector", c_uint32),
+]
+
 VkPhysicalDeviceHdrVividFeaturesHUAWEI._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("hdrVivid", c_uint32),
+]
+
+VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("hdrSmpteSt209450", c_uint32),
 ]
 
 VkPhysicalDeviceVertexAttributeRobustnessFeaturesEXT._fields_ = [
@@ -18318,7 +19098,15 @@ VkPhysicalDeviceCooperativeVectorFeaturesNV._fields_ = [
     ("cooperativeVectorTraining", c_uint32),
 ]
 
-VkCooperativeVectorPropertiesNV._fields_ = [
+VkPhysicalDeviceCooperativeVectorFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("cooperativeVector", c_uint32),
+    ("cooperativeVectorTraining", c_uint32),
+    ("cooperativeVectorRobustBufferAccess", c_uint32),
+]
+
+VkCooperativeVectorPropertiesEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("inputType", c_int32),
@@ -18329,7 +19117,10 @@ VkCooperativeVectorPropertiesNV._fields_ = [
     ("transpose", c_uint32),
 ]
 
-VkPhysicalDeviceCooperativeVectorPropertiesNV._fields_ = [
+VkCooperativeVectorPropertiesNV._fields_ = [
+]
+
+VkPhysicalDeviceCooperativeVectorPropertiesEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("cooperativeVectorSupportedStages", c_uint32),
@@ -18338,7 +19129,10 @@ VkPhysicalDeviceCooperativeVectorPropertiesNV._fields_ = [
     ("maxCooperativeVectorComponents", c_uint32),
 ]
 
-VkConvertCooperativeVectorMatrixInfoNV._fields_ = [
+VkPhysicalDeviceCooperativeVectorPropertiesNV._fields_ = [
+]
+
+VkConvertCooperativeVectorMatrixInfoEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
     ("srcSize", c_size_t),
@@ -18353,6 +19147,9 @@ VkConvertCooperativeVectorMatrixInfoNV._fields_ = [
     ("srcStride", c_size_t),
     ("dstLayout", c_int32),
     ("dstStride", c_size_t),
+]
+
+VkConvertCooperativeVectorMatrixInfoNV._fields_ = [
 ]
 
 VkPhysicalDeviceTileShadingFeaturesQCOM._fields_ = [
@@ -19280,6 +20077,18 @@ VkSubsampledImageFormatPropertiesEXT._fields_ = [
     ("subsampledImageDescriptorCount", c_uint32),
 ]
 
+VkPhysicalDeviceShaderSplitBarrierFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("shaderSplitBarrier", c_uint32),
+]
+
+VkPhysicalDeviceShaderSplitBarrierPropertiesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("splitBarrierReservedSharedMemory", c_uint32),
+]
+
 VkPhysicalDeviceDescriptorHeapFeaturesEXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -19426,6 +20235,12 @@ VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR._fields_ = [
     ("deviceAddressCommands", c_uint32),
 ]
 
+VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("vertexAddressBindingUnrestricted", c_uint32),
+]
+
 VkConditionalRenderingBeginInfo2EXT._fields_ = [
     ("sType", c_int32),
     ("pNext", c_void_p),
@@ -19489,6 +20304,15 @@ VkBindTransformFeedbackBuffer2InfoEXT._fields_ = [
     ("pNext", c_void_p),
     ("addressRange", VkDeviceAddressRangeKHR),
     ("addressFlags", c_uint32),
+]
+
+VkMemoryMarkerInfoAMD._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("stage", c_uint64),
+    ("dstRange", VkDeviceAddressRangeKHR),
+    ("dstFlags", c_uint32),
+    ("marker", c_uint32),
 ]
 
 VkPhysicalDeviceShaderConstantDataFeaturesKHR._fields_ = [
@@ -19597,4 +20421,79 @@ VkDataGraphPipelineOpticalFlowDispatchInfoARM._fields_ = [
     ("pNext", c_void_p),
     ("flags", c_uint32),
     ("meanFlowL1NormHint", c_uint32),
+]
+
+VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("multiLevelAccelerationStructure", c_uint32),
+]
+
+VkPhysicalDeviceImageTilingControlFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("imageTilingControl", c_uint32),
+]
+
+VkImageTilingControlCreateInfoEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("tilingControl", c_int32),
+]
+
+VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("shaderFloat4", c_uint32),
+    ("shaderFloat6", c_uint32),
+    ("shaderFloat8UnsignedE8M0", c_uint32),
+    ("shaderMXInt8", c_uint32),
+]
+
+VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("cooperativeMatrixProperties2", c_uint32),
+    ("cooperativeMatrixReductions", c_uint32),
+    ("cooperativeMatrixConversions", c_uint32),
+    ("cooperativeMatrixPerElementOperations", c_uint32),
+    ("cooperativeMatrixGetCoordinate", c_uint32),
+]
+
+VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("bufferDeviceAddressAllocationAlignment", c_uint32),
+]
+
+VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("maxBufferDeviceAddressAllocationAlignment", c_uint32),
+]
+
+VkBufferDeviceAddressAlignmentAllocateInfoVALVE._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("alignment", c_uint32),
+]
+
+VkPhysicalDeviceInfoPropertiesINTEL._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("deviceIpVersionArch", c_uint32),
+    ("deviceIpVersionRelease", c_uint32),
+    ("deviceIpVersionRevision", c_uint32),
+]
+
+VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("cooperativeMatrixArmLayouts", c_uint32),
+]
+
+VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT._fields_ = [
+    ("sType", c_int32),
+    ("pNext", c_void_p),
+    ("externalSemaphoreDrmSyncobj", c_uint32),
 ]

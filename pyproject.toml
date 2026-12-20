@@ -1,13 +1,13 @@
 [project]
 name = "vulkan_py"
-version = "1.1.0"
+version = "1.2.0"
 description = "Actual ultimate Python binding for Vulkan after the realitix project went cold. This package supports lastest release of the Vulkan SDK and API, and require zero dependencies"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "GPL-3.0-or-later" }
 
 authors = [
-    { name = "StormMGamming41" }
+    { name = "Gorank Panwar" }
 ]
 
 keywords = [
